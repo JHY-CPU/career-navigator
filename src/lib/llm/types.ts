@@ -1,0 +1,60 @@
+/** 大模型适配层的公共类型 */
+
+export type ChatRole = "system" | "user" | "assistant";
+
+export interface ChatMessage {
+  role: ChatRole;
+  content: string;
+}
+
+export interface ChatOptions {
+  /** 覆盖默认模型 */
+  model?: string;
+  temperature?: number;
+  maxTokens?: number;
+  /** 强制模型输出 JSON 对象 */
+  json?: boolean;
+  /** 超时毫秒，默认 60s */
+  timeoutMs?: number;
+  signal?: AbortSignal;
+}
+
+export interface ChatUsage {
+  promptTokens?: number;
+  completionTokens?: number;
+}
+
+export interface ChatResult {
+  content: string;
+  usage: ChatUsage;
+  /** 实际服务本次请求的提供方，可能因降级而与配置不同 */
+  provider: string;
+  model: string;
+  latencyMs: number;
+  /** 是否是降级到 Mock 的结果 */
+  degraded: boolean;
+}
+
+export interface LlmProvider {
+  readonly name: string;
+  readonly defaultModel: string;
+  /** 是否具备真实调用能力（缺 Key 时为 false） */
+  isConfigured(): boolean;
+  chat(messages: ChatMessage[], opts?: ChatOptions): Promise<ChatResult>;
+  /** 流式输出，逐段 yield 文本增量 */
+  stream(
+    messages: ChatMessage[],
+    opts?: ChatOptions
+  ): AsyncGenerator<string, ChatResult, void>;
+}
+
+export class LlmError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+    readonly provider?: string
+  ) {
+    super(message);
+    this.name = "LlmError";
+  }
+}

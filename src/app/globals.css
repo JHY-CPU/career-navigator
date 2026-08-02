@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── 设计 token ──────────────────────────────────────────────
+   深色为主的专业感配色。青绿做主色（成长/导航意象），
+   琥珀做强调（提醒/激励），语义色用于风险与能力分级。 */
+@theme {
+  --color-canvas: #0b1020;
+  --color-surface: #121a2e;
+  --color-surface-2: #1a2540;
+  --color-border: #26324f;
+  --color-ink: #e8edf7;
+  --color-ink-2: #a5b1c9;
+  --color-ink-3: #6b7896;
+
+  --color-brand: #2dd4bf;
+  --color-brand-2: #14b8a6;
+  --color-accent: #fbbf24;
+  --color-danger: #f87171;
+  --color-ok: #4ade80;
+  --color-info: #60a5fa;
+  --color-violet: #a78bfa;
+
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC",
+    "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono:
+    ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* 中文正文行高比英文略大更易读 */
+  line-height: 1.7;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand) 35%, transparent);
+}
+
+/* 滚动条与深色背景协调 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
