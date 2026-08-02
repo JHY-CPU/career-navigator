@@ -43,6 +43,8 @@ export interface PersonaSeed {
   radar: Record<DimensionKey, number>;
   /** 已有的技能自评 [技能id, 分数] */
   skills: Array<[string, number]>;
+  /** 技能自评距今多少个月，用于演示半衰期衰减 */
+  skillAssessedMonthsAgo?: number;
   rawResume: string;
 }
 
@@ -101,6 +103,8 @@ export const PERSONA_SEEDS: PersonaSeed[] = [
       ["sk_domain", 22],
       ["sk_cross", 40],
     ],
+    // 学期初做过一次自评，之后忙课程没再更新
+    skillAssessedMonthsAgo: 5,
     rawResume:
       "信息管理与信息系统专业大三学生。课程涉及数据库、管理信息系统。在校内实验室做过半年学生助理，负责整理调研问卷数据并做成报告。会基础 SQL 和 Excel，用过 ChatGPT 写作业。参加过一次校级数据分析比赛，未获奖。目前对未来方向比较迷茫，不知道该往哪个岗位准备。",
   },
@@ -169,6 +173,9 @@ export const PERSONA_SEEDS: PersonaSeed[] = [
       ["sk_ai_review", 35],
       ["sk_ai_boundary", 25],
     ],
+    // 入职时评过一次，一年多没动——AI 类技能半衰期只有 18-20 个月，
+    // 这一年的空窗刚好能演示衰减预警
+    skillAssessedMonthsAgo: 11,
     rawResume:
       "计算机专业本科毕业，目前在一家互联网公司做前端开发，工作 13 个月。主要负责后台管理系统开发，用 React + TypeScript，参与过组件库重构。会用 Git 协作，能独立完成模块级需求，但完整项目从设计到上线的经验较少，部署一直是别人配的。平时会用 AI 帮忙写代码和查错，但基本是有问题才问，没有固定方法。最近很焦虑，感觉纯写页面的工作以后可能不需要这么多人，想往 AI 相关方向转但不知道该学什么、从哪开始。",
   },
@@ -242,6 +249,7 @@ export const PERSONA_SEEDS: PersonaSeed[] = [
       ["sk_ai_boundary", 38],
       ["sk_ai_eval", 15],
     ],
+    skillAssessedMonthsAgo: 9,
     rawResume:
       "新闻传播学本科，五年内容运营经验。先在 MCN 做内容策划，后到消费品公司负责品牌新媒体矩阵，累计产出 400 多篇内容，有 3 次单篇破 10 万阅读。带过 2 名实习生。为了自己看数据自学过 SQL，能拉基础报表。这两年明显感觉到生成式 AI 对内容岗的冲击，同岗位招聘要求变了，人数也在缩。我用 AI 挺熟，但意识到「用得熟」和「能决定 AI 怎么用」是两回事。想转到 AI 产品方向，但没有技术背景，也不清楚自己的内容与用户理解经验还值不值钱。孩子还小，能投入的时间很碎。",
   },
