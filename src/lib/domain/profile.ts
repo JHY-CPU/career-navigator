@@ -15,8 +15,17 @@ import {
   type Radar,
 } from "./dimensions";
 
-/** 取用户各维度最新评分 */
-export function currentRadar(userId: string): Radar {
+/**
+ * 取用户各维度最新评分
+ *
+ * 同时返回「哪些维度真的评过」。这个区分很重要：
+ * 「没自评过」和「能力为零」是两件事，混在一起会让新用户的雷达图
+ * 看起来像残废，综合分也被不该有的零分拉低。
+ */
+export function currentRadarDetailed(userId: string): {
+  radar: Radar;
+  assessed: DimensionKey[];
+} {
   const rows = all<{ dimension: string; score: number }>(
     `SELECT sa.dimension, sa.score
      FROM skill_assessments sa
@@ -31,8 +40,18 @@ export function currentRadar(userId: string): Radar {
     userId
   );
   const map: Record<string, number> = {};
-  for (const r of rows) map[r.dimension] = r.score;
-  return normalizeRadar(map);
+  const assessed: DimensionKey[] = [];
+  for (const r of rows) {
+    map[r.dimension] = r.score;
+    if ((DIMENSION_KEYS as string[]).includes(r.dimension)) {
+      assessed.push(r.dimension as DimensionKey);
+    }
+  }
+  return { radar: normalizeRadar(map), assessed };
+}
+
+export function currentRadar(userId: string): Radar {
+  return currentRadarDetailed(userId).radar;
 }
 
 /** 取用户技能级最新自评，键为 skill_id */
@@ -195,6 +214,8 @@ export function matchScore(userId: string, roleId: string): MatchResult {
 
 export interface ProfileSummary {
   radar: Radar;
+  /** 真正自评过的维度。未评过的在前端标为「未评估」而不是 0 分 */
+  assessed: DimensionKey[];
   overall: number;
   targetRoleId: string | null;
   targetRoleName: string | null;
@@ -205,7 +226,7 @@ export interface ProfileSummary {
 }
 
 export function profileSummary(userId: string): ProfileSummary {
-  const radar = currentRadar(userId);
+  const { radar, assessed } = currentRadarDetailed(userId);
   const profile = one<{ target_role_id: string | null; completeness: number }>(
     `SELECT target_role_id, completeness FROM profiles WHERE user_id = ?`,
     userId
@@ -218,7 +239,9 @@ export function profileSummary(userId: string): ProfileSummary {
 
   return {
     radar,
-    overall: overallScore(radar),
+    assessed,
+    // 综合分只在已评估的维度上计算，避免未评估维度以 0 分拉低结果
+    overall: overallScore(radar, assessed),
     targetRoleId,
     targetRoleName: role?.name ?? null,
     benchmark: targetRoleId ? benchmarkRadar(targetRoleId) : null,

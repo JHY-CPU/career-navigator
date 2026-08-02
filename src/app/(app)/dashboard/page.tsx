@@ -20,7 +20,7 @@ import {
   Button,
 } from "@/components/ui/primitives";
 import { RadarChart } from "@/components/charts/radar";
-import type { Radar } from "@/lib/domain/dimensions";
+import { DIMENSIONS, type Radar } from "@/lib/domain/dimensions";
 
 interface SkillGap {
   skillId: string;
@@ -35,6 +35,7 @@ interface SkillGap {
 interface Summary {
   user: { displayName: string; isDemo: boolean };
   radar: Radar;
+  assessed: string[];
   overall: number;
   targetRoleName: string | null;
   benchmark: Radar | null;
@@ -91,6 +92,9 @@ export default function DashboardPage() {
     );
   }
 
+  const assessedSet = new Set(data.assessed ?? []);
+  const unassessed = DIMENSIONS.filter((d) => !assessedSet.has(d.key));
+
   const series = [
     { name: "当前能力", data: data.radar, color: "#2dd4bf" },
     ...(data.benchmark
@@ -127,7 +131,13 @@ export default function DashboardPage() {
         <MetricCard
           label="综合能力分"
           value={data.overall}
-          hint="八维加权，不可替代性与 AI 协作权重更高"
+          hint={
+            unassessed.length > 0
+              ? `仅按已评估的 ${data.assessed.length} 个维度加权；${unassessed
+                  .map((d) => d.short)
+                  .join("、")}尚未评估，未计入`
+              : "八维加权，不可替代性与 AI 协作权重更高"
+          }
         />
         <MetricCard
           label="岗位匹配度"
@@ -170,6 +180,20 @@ export default function DashboardPage() {
           />
           <CardBody>
             <RadarChart series={series} height={340} />
+            {unassessed.length > 0 ? (
+              <div className="mt-2 rounded-lg border border-border bg-surface-2/30 px-3 py-2">
+                <p className="text-[11px] leading-relaxed text-ink-3">
+                  以下维度还没有自评数据，图上显示为 0 但不代表能力为零，也未计入综合分：
+                  <span className="text-ink-2">
+                    {unassessed.map((d) => d.label).join("、")}
+                  </span>
+                  。
+                  <Link href="/onboarding" className="ml-1 text-brand hover:underline">
+                    去补自评
+                  </Link>
+                </p>
+              </div>
+            ) : null}
           </CardBody>
         </Card>
 

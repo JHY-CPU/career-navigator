@@ -108,12 +108,19 @@ export const DIMENSION_WEIGHTS: Record<DimensionKey, number> = {
   irreplaceability: 1.25,
 };
 
-export function overallScore(radar: Radar): number {
+/**
+ * 综合分
+ *
+ * 传入 only 时只在这些维度上计算。用途：新用户只自评了两三个维度，
+ * 若把未评估的维度按 0 分计入，综合分会低得毫无意义。
+ */
+export function overallScore(radar: Radar, only?: DimensionKey[]): number {
+  const keys = only && only.length > 0 ? only : DIMENSION_KEYS;
   let sum = 0;
   let weight = 0;
-  for (const k of DIMENSION_KEYS) {
+  for (const k of keys) {
     sum += radar[k] * DIMENSION_WEIGHTS[k];
     weight += DIMENSION_WEIGHTS[k];
   }
-  return Math.round(sum / weight);
+  return weight === 0 ? 0 : Math.round(sum / weight);
 }

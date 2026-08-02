@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const [form, setForm] = useState({ displayName: "", email: "", password: "" });
   const [agreed, setAgreed] = useState(false);
+  const [allowLlm, setAllowLlm] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,7 +22,15 @@ export default function RegisterPage() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          consents: {
+            profile: true,
+            llm_processing: allowLlm,
+            third_party: false,
+            analytics: true,
+          },
+        }),
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error ?? "注册失败");
@@ -70,20 +79,37 @@ export default function RegisterPage() {
             required
           />
 
-          <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-border bg-surface-2/40 px-3 py-2.5">
-            <input
-              type="checkbox"
-              checked={agreed}
-              onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 size-4 accent-brand"
-            />
-            <span className="text-xs leading-relaxed text-ink-2">
-              我知悉并同意：为生成职业建议，我的画像信息会在
-              <strong className="text-ink">脱敏后</strong>
-              发送给大模型处理（姓名、手机号、身份证等会被替换为占位符）。
-              我可以在「隐私与伦理」页随时撤回授权、查看调用记录或删除全部数据。
-            </span>
-          </label>
+          <div className="space-y-2">
+            <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-border bg-surface-2/40 px-3 py-2.5">
+              <input
+                type="checkbox"
+                checked={agreed}
+                onChange={(e) => setAgreed(e.target.checked)}
+                className="mt-0.5 size-4 accent-brand"
+              />
+              <span className="text-xs leading-relaxed text-ink-2">
+                <strong className="text-ink">存储职业画像</strong>
+                （必需）。你填写的教育、经历、技能信息会存到本机数据库文件里，
+                用于生成画像与路径。随时可在「隐私与伦理」页导出或彻底删除。
+              </span>
+            </label>
+
+            <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-border bg-surface-2/40 px-3 py-2.5">
+              <input
+                type="checkbox"
+                checked={allowLlm}
+                onChange={(e) => setAllowLlm(e.target.checked)}
+                className="mt-0.5 size-4 accent-brand"
+              />
+              <span className="text-xs leading-relaxed text-ink-2">
+                <strong className="text-ink">交由大模型处理</strong>
+                （可选）。画像信息会在
+                <strong className="text-ink">脱敏后</strong>
+                发送给大模型——姓名、手机号、身份证、邮箱等替换为占位符。
+                不勾选也能用图谱分析、雷达图与任务管理，但无法生成个性化路径与对话。
+              </span>
+            </label>
+          </div>
 
           {error ? (
             <p className="text-sm text-danger" role="alert">
