@@ -142,3 +142,72 @@ function kindLabel(kind: PiiKind): string {
 export function totalHits(hits: Partial<Record<PiiKind, number>>): number {
   return Object.values(hits).reduce((a, b) => a + (b ?? 0), 0);
 }
+
+/**
+ * 脱敏能力说明，供伦理面板展示
+ *
+ * 如实写出局限而不夸大：中文姓名无法靠正则可靠识别，
+ * 这里只能替换档案里的已知姓名。声称能识别任意姓名是不诚实的。
+ */
+export const PII_KINDS_DOC: Array<{
+  kind: PiiKind;
+  label: string;
+  method: string;
+  reliable: boolean;
+  note?: string;
+}> = [
+  {
+    kind: "id_card",
+    label: "身份证号",
+    method: "18 位数字（末位可为 X）模式匹配",
+    reliable: true,
+  },
+  {
+    kind: "phone",
+    label: "手机号",
+    method: "中国大陆 11 位号段模式匹配，占位符保留后 4 位便于你自己核对",
+    reliable: true,
+  },
+  {
+    kind: "bank_card",
+    label: "银行卡号",
+    method: "16-19 位连续数字模式匹配",
+    reliable: true,
+  },
+  {
+    kind: "email",
+    label: "邮箱",
+    method: "标准邮箱格式匹配",
+    reliable: true,
+  },
+  {
+    kind: "name",
+    label: "姓名",
+    method: "替换档案中已登记的姓名（精确匹配）",
+    reliable: false,
+    note:
+      "中文姓名无法靠正则可靠识别。系统只能替换你在档案里填过的姓名，" +
+      "如果你在对话里提到其他人的姓名，不会被自动脱敏——这一点如实告知，不夸大能力。",
+  },
+  {
+    kind: "wechat",
+    label: "微信/QQ 账号",
+    method: "「微信:」「QQ:」等前缀后的账号串匹配",
+    reliable: false,
+    note: "需要有明确的前缀标识才能识别。",
+  },
+  {
+    kind: "address",
+    label: "详细地址",
+    method: "省市区 + 门牌号的组合模式匹配",
+    reliable: false,
+    note: "只能识别较完整的地址表述，零散的地点信息不会被替换。",
+  },
+  {
+    kind: "url",
+    label: "链接",
+    method: "http/https 开头的 URL 匹配",
+    reliable: true,
+    note: "链接本身可能含个人标识（如个人主页），所以一并替换。",
+  },
+];

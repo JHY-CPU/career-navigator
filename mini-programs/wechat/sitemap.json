@@ -1,0 +1,4 @@
+{
+  "desc": "仅用于开发验证，不索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

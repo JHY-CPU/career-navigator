@@ -1,0 +1,123 @@
+page {
+  background: #0b1020;
+  color: #e8edf7;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.wrap {
+  padding: 24rpx 32rpx 48rpx;
+}
+
+.hero {
+  padding: 32rpx 0 24rpx;
+}
+
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #e8edf7;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #a5b1c9;
+}
+
+.card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border-radius: 20rpx;
+  background: #141b2e;
+  border: 1rpx solid #26324f;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #e8edf7;
+}
+
+.card-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #6b7896;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.metric {
+  width: 33.33%;
+  padding: 12rpx 0;
+}
+
+.metric-value {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #2dd4bf;
+}
+
+.metric-label {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #6b7896;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.entry {
+  width: 50%;
+  padding: 8rpx;
+  box-sizing: border-box;
+}
+
+.entry-inner {
+  padding: 24rpx 20rpx;
+  border-radius: 16rpx;
+  background: #141b2e;
+  border: 1rpx solid #26324f;
+}
+
+.entry-icon {
+  font-size: 40rpx;
+}
+
+.entry-label {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #e8edf7;
+}
+
+.entry-loop {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #6b7896;
+}
+
+.notice {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: rgba(96, 165, 250, 0.08);
+  border: 1rpx solid rgba(96, 165, 250, 0.25);
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #60a5fa;
+}
+
+.footnote {
+  margin-top: 32rpx;
+  font-size: 20rpx;
+  line-height: 1.7;
+  color: #6b7896;
+}

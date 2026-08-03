@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/index/index", "pages/webview/webview"],
+  "window": {
+    "navigationBarTitleText": "AI 职业导航",
+    "navigationBarBackgroundColor": "#0b1020",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0b1020"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

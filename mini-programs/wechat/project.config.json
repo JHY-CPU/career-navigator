@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "career-navigator-wechat",
+  "libVersion": "3.5.0",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": false
+  },
+  "compileType": "miniprogram"
+}

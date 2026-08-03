@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 知识库导出产物（可由 npm run kb:export 重新生成）
+/kb-export

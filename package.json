@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "mcp": "tsx scripts/mcp-stdio.ts",
+    "kb:export": "tsx scripts/kb-export.ts",
+    "kb:eval": "tsx scripts/kb-eval.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "echarts": "^6.1.0",
     "echarts-for-react": "^3.0.6",
     "next": "16.2.12",
@@ -24,6 +28,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "tailwindcss": "^4",
+    "tsx": "^4.23.5",
     "typescript": "^5"
   }
 }
