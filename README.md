@@ -54,7 +54,7 @@ cp .env.example .env.local
 | `npm run mcp` | 启动 MCP stdio 服务器（供 Claude Desktop / Cursor 接入） |
 | `npm run kb:export` | 导出知识库文档到 `kb-export/`，可直接上传到百宝箱 |
 | `npm run kb:eval` | 知识库检索评估（BM25 + 向量），生成 `kb-export/eval-report.md` |
-| `npm test` | 单元测试，150 个用例（含小程序共用逻辑同步检查） |
+| `npm test` | 单元测试，205 个用例（含小程序共用逻辑同步检查） |
 | `npm run test:e2e` | 端到端验收，77 项断言（需先启动 dev） |
 | `npm run mini:sync` | 把 `mini-programs/shared/` 同步进两个小程序工程 |
 
@@ -210,6 +210,12 @@ docs/               MCP 对接说明
   是否脱敏、耗时都有记录
 - **数据主权**：一键导出全部原始记录（JSON），彻底删除并回查确认无残留
 - **防过度依赖**：决策类问题先反问；单日对话超 30 轮会提示
+- **图表无障碍**：雷达图与散点图对读屏软件原本完全空白——ECharts 渲染出的
+  SVG 里只有路径和坐标，没有语义。现在每张图有三层可达性：概括性
+  `aria-label`（直接说出最高/最低维度、谁在高危区，不只是「这是一张图」）、
+  可按行导航的数据表（`sr-only` 隐藏而非 `hidden`，否则读屏也读不到）、
+  以及给视觉用户的展开按钮。象限阈值与图上红色区域共用同一组常量，
+  避免图文对不上
 
 ## 开源代码使用说明
 

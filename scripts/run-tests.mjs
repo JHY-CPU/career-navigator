@@ -10,7 +10,10 @@
  */
 import { spawn } from "node:child_process";
 
-const args = ["--test", "tests/*.test.ts"];
+// 同时收 .tsx：组件标记的测试（如图表无障碍结构）必须写成 tsx。
+// 只匹配 .test.ts 会让这类文件静默不跑——比测试失败更糟，
+// 因为结果看起来是全绿的。
+const args = ["--test", "tests/*.test.ts", "tests/*.test.tsx"];
 const child = spawn("npx", ["tsx", ...args], {
   stdio: "inherit",
   shell: true,

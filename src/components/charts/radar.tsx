@@ -8,6 +8,8 @@
  */
 import ReactECharts from "echarts-for-react";
 import { DIMENSIONS, type Radar } from "@/lib/domain/dimensions";
+import { buildRadarSummary } from "@/lib/domain/chart-summary";
+import { ChartA11y } from "./a11y";
 
 export interface RadarSeries {
   name: string;
@@ -87,12 +89,36 @@ export function RadarChart({
     ],
   };
 
+  // 读屏软件先听到的一句话。生成逻辑在 domain 层，有单元测试覆盖
+  const summary = buildRadarSummary(series);
+
+  const columns = series.map((s) => ({ key: s.name, label: s.name }));
+  const rows = DIMENSIONS.map((d) => ({
+    label: d.label,
+    cells: Object.fromEntries(
+      series.map((s) => [s.name, Math.round(s.data[d.key] ?? 0)])
+    ),
+  }));
+
   return (
-    <ReactECharts
-      option={option}
-      style={{ height, width: "100%" }}
-      opts={{ renderer: "svg" }}
-      notMerge
-    />
+    <ChartA11y
+      summary={summary}
+      caption={
+        `八个能力维度的分数明细（满分 100）。` +
+        (series.length > 1
+          ? `共 ${series.length} 组数据：${series.map((s) => s.name).join("、")}。`
+          : "")
+      }
+      columns={columns}
+      rows={rows}
+    >
+      <ReactECharts
+        option={option}
+        style={{ height, width: "100%" }}
+        opts={{ renderer: "svg" }}
+        notMerge
+      />
+    </ChartA11y>
   );
 }
+

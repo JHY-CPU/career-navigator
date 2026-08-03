@@ -8,15 +8,16 @@
  * 四个象限各有明确含义，右下角是最危险的区域。
  */
 import ReactECharts from "echarts-for-react";
+import {
+  buildScatterSummary,
+  zoneOf,
+  HIGH_RISK_THRESHOLD,
+  LOW_IRREPLACEABILITY_THRESHOLD,
+  type ScatterPointData,
+} from "@/lib/domain/chart-summary";
+import { ChartA11y } from "./a11y";
 
-export interface ScatterPoint {
-  name: string;
-  aiRisk: number;
-  irreplaceability: number;
-  family: string;
-  demandTrend: number;
-  highlight?: boolean;
-}
+export type ScatterPoint = ScatterPointData;
 
 const FAMILY_COLORS: Record<string, string> = {
   技术: "#2dd4bf",
@@ -131,25 +132,65 @@ export function RiskScatter({
               }
             : {}),
         })),
+      // 高危象限的红色区域。阈值与 zoneOf 共用同一组常量，
+      // 否则图上标红的范围会和数据表里的「高危」判定对不上
       markArea: {
         silent: true,
         itemStyle: { color: "rgba(248,113,113,0.06)" },
         data: [
           [
-            { xAxis: 0.55, yAxis: 0 },
-            { xAxis: 1, yAxis: 0.45 },
+            { xAxis: HIGH_RISK_THRESHOLD, yAxis: 0 },
+            { xAxis: 1, yAxis: LOW_IRREPLACEABILITY_THRESHOLD },
           ],
         ],
       },
     })),
   };
 
+  /**
+   * 散点图对读屏软件尤其不友好：位置信息全在坐标里。
+   * 概括要把「谁在危险区」这个结论直接说出来，
+   * 而不是让用户自己从数值推。
+   */
+  const summary = buildScatterSummary(points);
+
+  const rows = [...points]
+    .sort((a, b) => b.aiRisk - a.aiRisk)
+    .map((p) => ({
+      label: p.highlight ? `${p.name}（你的目标）` : p.name,
+      cells: {
+        family: p.family,
+        risk: `${Math.round(p.aiRisk * 100)}%`,
+        irr: `${Math.round(p.irreplaceability * 100)}%`,
+        trend: `${p.demandTrend > 0 ? "+" : ""}${Math.round(p.demandTrend * 100)}%`,
+        zone: zoneOf(p),
+      },
+    }));
+
   return (
-    <ReactECharts
-      option={option}
-      style={{ height, width: "100%" }}
-      opts={{ renderer: "svg" }}
-      notMerge
-    />
+    <ChartA11y
+      summary={summary}
+      caption={
+        "各岗位的 AI 替代风险与不可替代性对照。" +
+        "「高危区」指替代风险高于 55% 且不可替代性低于 45% 的岗位。" +
+        "按替代风险从高到低排列。"
+      }
+      columns={[
+        { key: "family", label: "岗位族" },
+        { key: "risk", label: "AI 替代风险" },
+        { key: "irr", label: "不可替代性" },
+        { key: "trend", label: "需求同比" },
+        { key: "zone", label: "所处区域" },
+      ]}
+      rows={rows}
+    >
+      <ReactECharts
+        option={option}
+        style={{ height, width: "100%" }}
+        opts={{ renderer: "svg" }}
+        notMerge
+      />
+    </ChartA11y>
   );
 }
+
