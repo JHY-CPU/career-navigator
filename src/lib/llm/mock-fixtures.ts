@@ -13,7 +13,9 @@ export type MockIntent =
   | "scenario_turn"
   | "scenario_score"
   | "trend_analysis"
-  | "companion_chat";
+  | "companion_chat"
+  | "memory_extract"
+  | "week_review";
 
 type Fixture = (json: boolean) => string;
 
@@ -251,12 +253,50 @@ const trendAnalysis: Fixture = (json) => {
 };
 
 // ── 陪伴对话 ──────────────────────────────────────────────
+// 同样不引用具体数字：原来这段写「你连续打卡 9 天了」，
+// 而用户真实连续天数可能是 1 天，说出来就露馅了。
+// 降级模式下宁可说得笼统，也不要说错。
 const companionChat: Fixture = (json) => {
   const reply =
-    "这周只完成了两个任务里的一个，先别急着自我否定——我翻了一下你的记录，你连续打卡 9 天了，这个稳定性比单周完成率更重要。\n\n不过我想先问你一句：那个没做完的任务，是时间不够，还是卡在哪个具体的点上了？这两种情况我给的建议会完全不一样。";
+    "先别急着自我否定。完不成任务这件事，原因不同处理方式完全不一样——" +
+    "是这周时间被别的事挤掉了，还是卡在某个具体的点上过不去？\n\n" +
+    "如果是前者，下周把量调小一点就行；如果是后者，那要往前找一步，" +
+    "看是不是缺了什么前置的东西。你觉得是哪种？\n\n" +
+    "（当前为降级模式，未配置模型 Key，这是本地兜底回复）";
   return json
-    ? j({ reply, emotion_detected: "frustrated", memory_candidates: ["用户在任务受阻时倾向自责，需要先肯定过程再谈方法"] })
+    ? j({
+        reply,
+        emotion_detected: "frustrated",
+        memory_candidates: [],
+      })
     : reply;
+};
+
+// ── 记忆提炼 ──────────────────────────────────────────────
+// 刻意返回空数组：降级模式下没有真实理解能力，硬造记忆会污染
+// 后续所有建议，而记忆一旦写错用户不一定会去检查。宁可不记。
+const memoryExtract: Fixture = (json) =>
+  json
+    ? j({ memories: [] })
+    : "降级模式下不做记忆提炼，避免记入不准确的信息。";
+
+// ── 周复盘 ────────────────────────────────────────────────
+// 刻意不写具体数字。降级文案编出「完成 2 个、打卡 5 天」这类数据，
+// 会和页面上真实统计面板的数字直接矛盾（实测出现过一边显示完成率 0%、
+// 一边文案说 67%）。两个数字并排摆着，用户会不信任整个系统。
+// 所以这里只讲方法论，把数字交给面板。
+const weekReview: Fixture = (json) => {
+  const data = {
+    summary:
+      "当前为降级模式，无法生成针对你本周数据的个性化复盘。" +
+      "本周的真实统计见上方数据面板，难度调整建议也已按实际完成率算出。\n\n" +
+      "复盘时值得自问三件事：完不成的任务是时间不够还是卡在具体某个点上（前者调节奏，后者补前置知识）；" +
+      "实际工时和预估差多少（长期偏乐观说明拆解还不够细）；" +
+      "有没有连续几天标记同一种情绪（那通常指向一个没被处理的卡点）。",
+    highlight: "—",
+    concern: "配置模型 Key 后，这里会给出针对你本周具体数据的分析。",
+  };
+  return json ? j(data) : data.summary;
 };
 
 export const MOCK_FIXTURES: Record<MockIntent, Fixture> = {
@@ -268,4 +308,6 @@ export const MOCK_FIXTURES: Record<MockIntent, Fixture> = {
   scenario_score: scenarioScore,
   trend_analysis: trendAnalysis,
   companion_chat: companionChat,
+  memory_extract: memoryExtract,
+  week_review: weekReview,
 };

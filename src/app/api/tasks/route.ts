@@ -13,7 +13,7 @@ import {
   checkinStats,
   mondayOf,
 } from "@/lib/domain/tasks";
-import { run, one, newId, nowIso, all } from "@/lib/db/query";
+import { run, one, newId, nowIso } from "@/lib/db/query";
 import { decayWarnings } from "@/lib/domain/trends";
 import { readConstraints } from "@/lib/domain/path-recall";
 

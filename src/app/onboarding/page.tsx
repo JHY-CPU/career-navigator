@@ -14,7 +14,6 @@ import {
   Card,
   CardBody,
   Spinner,
-  Progress,
   Tag,
   cx,
 } from "@/components/ui/primitives";

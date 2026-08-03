@@ -13,8 +13,18 @@ import type {
 } from "./types";
 import { MOCK_FIXTURES, type MockIntent } from "./mock-fixtures";
 
-/** 从对话内容里推断请求意图，决定返回哪份兜底数据 */
-export function detectIntent(messages: ChatMessage[]): MockIntent {
+/**
+ * 判断该返回哪份兜底数据
+ *
+ * 优先用调用方显式声明的 mockIntent。关键词嗅探只作为兜底——
+ * 业务文本里的词会误命中，比如场景背景里的「复盘会」会被判成评分请求。
+ */
+export function detectIntent(
+  messages: ChatMessage[],
+  explicit?: string
+): MockIntent {
+  if (explicit && explicit in MOCK_FIXTURES) return explicit as MockIntent;
+
   const text = messages
     .map((m) => m.content)
     .join("\n")
@@ -45,7 +55,7 @@ export class MockProvider implements LlmProvider {
     opts?: ChatOptions
   ): Promise<ChatResult> {
     const t0 = Date.now();
-    const intent = detectIntent(messages);
+    const intent = detectIntent(messages, opts?.mockIntent);
     const content = MOCK_FIXTURES[intent](opts?.json ?? false);
     // 模拟一点延迟，让前端 loading 状态在演示中可见
     await new Promise((r) => setTimeout(r, 260));
@@ -65,7 +75,7 @@ export class MockProvider implements LlmProvider {
     opts?: ChatOptions
   ): AsyncGenerator<string, ChatResult, void> {
     const t0 = Date.now();
-    const intent = detectIntent(messages);
+    const intent = detectIntent(messages, opts?.mockIntent);
     const content = MOCK_FIXTURES[intent](opts?.json ?? false);
 
     // 按中文语义边界切块，打字机效果更自然

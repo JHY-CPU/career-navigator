@@ -79,6 +79,7 @@ export const POST = authedBody(BodySchema, async ({ text }, user) => {
     ExtractSchema,
     {
       temperature: 0.2,
+      mockIntent: "resume_parse",
       fallback: {},
     }
   );

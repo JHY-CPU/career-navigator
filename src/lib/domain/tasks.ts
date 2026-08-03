@@ -7,6 +7,7 @@
  */
 import { all, one, run, tx, newId, nowIso, parseJson } from "@/lib/db/query";
 import { readConstraints } from "./path-recall";
+import { ADAPT_THRESHOLDS, mondayOf } from "./pacing";
 
 export interface TaskRow {
   id: string;
@@ -97,13 +98,6 @@ export interface WeekPlanResult {
   notes: string[];
 }
 
-function mondayOf(d = new Date()): string {
-  const day = d.getDay(); // 0=周日
-  const diff = day === 0 ? -6 : 1 - day;
-  const monday = new Date(d);
-  monday.setDate(d.getDate() + diff);
-  return monday.toISOString().slice(0, 10);
-}
 
 /**
  * 把学习单元拆成本周任务
@@ -137,20 +131,25 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
       weekStart
     );
 
+    // 阈值从 review.ts 引入，与周复盘里给用户的说法共用同一套定义。
+    // 各写一套会导致复盘说「下周降载 30%」而实际排出来没降。
     let capacityFactor = 1;
-    if (recent.length >= 3) {
+    if (recent.length >= ADAPT_THRESHOLDS.minSampleSize) {
       const done = recent.filter((t) => t.status === "done").length;
       const rate = done / recent.length;
-      if (rate < 0.5) {
-        capacityFactor = 0.7;
+      if (rate < ADAPT_THRESHOLDS.lowCompletion) {
+        capacityFactor = ADAPT_THRESHOLDS.downFactor;
         notes.push(
-          `上两周完成率 ${Math.round(rate * 100)}%，本周自动降载到 70%——` +
-            `连续完不成会打击信心，先把节奏调到能稳定完成再加量`
+          `上两周完成率 ${Math.round(rate * 100)}%，本周自动降载到 ${
+            ADAPT_THRESHOLDS.downFactor * 100
+          }%——连续完不成会打击信心，先把节奏调到能稳定完成再加量`
         );
-      } else if (rate >= 0.9) {
-        capacityFactor = 1.25;
+      } else if (rate >= ADAPT_THRESHOLDS.highCompletion) {
+        capacityFactor = ADAPT_THRESHOLDS.upFactor;
         notes.push(
-          `上两周完成率 ${Math.round(rate * 100)}%，本周自动加码 25%`
+          `上两周完成率 ${Math.round(rate * 100)}%，本周自动加码 ${Math.round(
+            (ADAPT_THRESHOLDS.upFactor - 1) * 100
+          )}%`
         );
       }
     }
@@ -488,4 +487,5 @@ export function saveCheckin(
   return checkinStats(userId);
 }
 
+// 从 pacing 再导出，让已有的 import 路径继续可用
 export { mondayOf };

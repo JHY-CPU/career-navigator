@@ -284,6 +284,7 @@ export async function generatePath(
     NarrativeSchema,
     {
       temperature: 0.7,
+      mockIntent: "career_path",
       fallback: {
         title: `${currentRole.roleName ?? "当前岗位"} → ${best.roleNames.at(-1)}`,
         narrative:

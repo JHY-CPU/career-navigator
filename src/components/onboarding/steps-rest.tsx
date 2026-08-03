@@ -10,7 +10,7 @@ import {
   ScoreSlider,
   LikertScale,
 } from "@/components/ui/form";
-import { Button, Card, Tag, Progress, cx } from "@/components/ui/primitives";
+import { Card, Tag, Progress, cx } from "@/components/ui/primitives";
 import {
   RIASEC_QUESTIONS,
   RIASEC_TYPES,

@@ -17,6 +17,15 @@ export interface ChatOptions {
   /** 超时毫秒，默认 60s */
   timeoutMs?: number;
   signal?: AbortSignal;
+  /**
+   * 显式声明本次调用的意图，只被 Mock Provider 使用，真实模型忽略。
+   *
+   * 为什么需要：Mock 原来靠关键词嗅探判断该返回哪份兜底数据，
+   * 但业务文本里的词会误命中——「AI 辅助办公」场景的背景里有
+   * 「明天复盘会」，`复盘` 就把它判成了评分请求，导致对手角色
+   * 返回一段评分文案。调用方自己最清楚意图，直接说明即可。
+   */
+  mockIntent?: string;
 }
 
 export interface ChatUsage {

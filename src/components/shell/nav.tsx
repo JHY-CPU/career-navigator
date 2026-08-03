@@ -26,6 +26,7 @@ const NAV: NavItem[] = [
   { href: "/tasks", label: "任务看板", icon: "✅", loop: "execute" },
   { href: "/resources", label: "资源对接", icon: "🔗", loop: "execute" },
   { href: "/scenarios", label: "场景训练", icon: "🎭", loop: "generate" },
+  { href: "/growth", label: "成长轨迹", icon: "🌱", loop: "feedback" },
   { href: "/companion", label: "AI 伙伴", icon: "💬", loop: "feedback" },
   { href: "/ethics", label: "隐私与伦理", icon: "🛡️", loop: "perceive" },
 ];
