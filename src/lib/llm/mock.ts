@@ -12,6 +12,7 @@ import type {
   LlmProvider,
 } from "./types";
 import { MOCK_FIXTURES, type MockIntent } from "./mock-fixtures";
+import { buildOpponentReply } from "./mock-scenario";
 
 /**
  * 判断该返回哪份兜底数据
@@ -19,6 +20,32 @@ import { MOCK_FIXTURES, type MockIntent } from "./mock-fixtures";
  * 优先用调用方显式声明的 mockIntent。关键词嗅探只作为兜底——
  * 业务文本里的词会误命中，比如场景背景里的「复盘会」会被判成评分请求。
  */
+/**
+ * 取兜底内容
+ *
+ * 场景对手单独走 buildOpponentReply：它需要读用户这轮实际说了什么，
+ * 只追问真正缺失的点。固定文案会出现「用户已给出绝对时间、对手还在
+ * 问时区」这种自相矛盾，演示时很扎眼。
+ */
+function resolveContent(
+  messages: ChatMessage[],
+  opts: ChatOptions | undefined,
+  intent: MockIntent
+): string {
+  if (intent === "scenario_turn" && opts?.mockContext?.scenarioKey) {
+    const lastUser = [...messages].reverse().find((m) => m.role === "user");
+    if (lastUser) {
+      return buildOpponentReply(
+        opts.mockContext.scenarioKey,
+        lastUser.content,
+        opts.mockContext.turnIndex ?? 0,
+        opts.mockContext.isLast ?? false
+      );
+    }
+  }
+  return MOCK_FIXTURES[intent](opts?.json ?? false);
+}
+
 export function detectIntent(
   messages: ChatMessage[],
   explicit?: string
@@ -56,7 +83,7 @@ export class MockProvider implements LlmProvider {
   ): Promise<ChatResult> {
     const t0 = Date.now();
     const intent = detectIntent(messages, opts?.mockIntent);
-    const content = MOCK_FIXTURES[intent](opts?.json ?? false);
+    const content = resolveContent(messages, opts, intent);
     // 模拟一点延迟，让前端 loading 状态在演示中可见
     await new Promise((r) => setTimeout(r, 260));
 
@@ -76,7 +103,7 @@ export class MockProvider implements LlmProvider {
   ): AsyncGenerator<string, ChatResult, void> {
     const t0 = Date.now();
     const intent = detectIntent(messages, opts?.mockIntent);
-    const content = MOCK_FIXTURES[intent](opts?.json ?? false);
+    const content = resolveContent(messages, opts, intent);
 
     // 按中文语义边界切块，打字机效果更自然
     const chunks = content.match(/[^，。！？；\n]{1,14}[，。！？；\n]?/g) ?? [

@@ -26,6 +26,17 @@ export interface ChatOptions {
    * 返回一段评分文案。调用方自己最清楚意图，直接说明即可。
    */
   mockIntent?: string;
+  /**
+   * 供 Mock Provider 生成上下文相关兜底内容的额外信息，真实模型忽略。
+   *
+   * 目前用于场景训练：兜底对手需要知道是哪个场景、第几轮、是否最后一轮，
+   * 才能只追问用户真正没说清的点。光看 messages 推不出这些。
+   */
+  mockContext?: {
+    scenarioKey?: string;
+    turnIndex?: number;
+    isLast?: boolean;
+  };
 }
 
 export interface ChatUsage {

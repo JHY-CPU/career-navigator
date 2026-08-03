@@ -189,7 +189,18 @@ export async function submitTurn(
       action: "scenario_turn",
       dataKinds: ["场景对话内容"],
     },
-    { temperature: 0.8, maxTokens: 400, mockIntent: "scenario_turn" }
+    {
+      temperature: 0.8,
+      maxTokens: 400,
+      mockIntent: "scenario_turn",
+      // 降级模式下兜底对手要读用户这轮实际说了什么，
+      // 才能只追问真正缺失的点，不会问用户已经交代过的事
+      mockContext: {
+        scenarioKey: row.scenario_key,
+        turnIndex: row.turn_count,
+        isLast,
+      },
+    }
   );
 
   transcript.push({
