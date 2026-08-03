@@ -52,6 +52,17 @@ export async function GET() {
     displayName: user.displayName,
     overall: summary.overall,
     assessedCount: summary.assessed.length,
+    // 雷达数据一并返回，小程序原生雷达图页不用再请求一次。
+    // payload 很小（8 个数字 ×2），省一次往返比省几百字节划算
+    radar: summary.radar,
+    benchmark: summary.benchmark,
+    assessed: summary.assessed,
+    topGaps: summary.topGaps.slice(0, 5).map((g) => ({
+      skill: g.skillName,
+      current: g.current,
+      bar: g.bar,
+      gap: g.gap,
+    })),
     matchScore: summary.match?.score ?? null,
     targetRole: summary.targetRoleName,
     completeness: Math.round(summary.completeness * 100),

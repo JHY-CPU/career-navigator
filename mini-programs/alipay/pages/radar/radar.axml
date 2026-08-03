@@ -1,0 +1,103 @@
+<view class="wrap">
+  <view class="page-head">
+    <view class="page-title">能力雷达图</view>
+    <view class="page-sub">原生绘制，非 webview。数据与 Web 端同库</view>
+  </view>
+
+  <view class="card" a:if="{{loading}}">
+    <view class="card-title">正在读取</view>
+  </view>
+
+  <view class="card" a:elif="{{errorText}}">
+    <view class="card-title">{{errorText}}</view>
+    <view class="card-desc">确认 Web 服务已启动，且已在 Web 端登录过</view>
+    <view class="btn-row">
+      <view class="btn" onTap="load">重试</view>
+    </view>
+  </view>
+
+  <block a:else>
+    <view class="card canvas-card">
+      <canvas
+        id="radarCanvas"
+        type="2d"
+        class="radar-canvas"
+        onReady="onCanvasReady"
+      />
+      <view class="legend">
+        <view class="legend-item">
+          <view class="legend-line solid" />
+          <text class="legend-text">当前能力</text>
+        </view>
+        <view class="legend-item" a:if="{{hasBenchmark}}">
+          <view class="legend-line dashed" />
+          <text class="legend-text">{{targetRole}} 要求</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="metric-row">
+      <view class="metric-box">
+        <view class="metric-num">{{overall}}</view>
+        <view class="metric-cap">综合能力分</view>
+      </view>
+      <view class="metric-box">
+        <view class="metric-num accent">{{matchText}}</view>
+        <view class="metric-cap">岗位匹配度</view>
+      </view>
+      <view class="metric-box">
+        <view class="metric-num info">{{assessedCount}}/8</view>
+        <view class="metric-cap">已评估维度</view>
+      </view>
+    </view>
+
+    <view class="notice" a:if="{{assessedCount < 8}}">
+      有 {{8 - assessedCount}} 个维度还没自评。图上显示为 0 不代表能力为零，
+      也没有计入综合分。到「职业画像」补齐后这里会同步更新。
+    </view>
+
+    <view class="card">
+      <view class="card-title">逐维明细</view>
+      <view class="card-desc" a:if="{{hasBenchmark}}">
+        差距 = 目标岗位要求 − 当前分数
+      </view>
+      <view class="dim-list">
+        <view class="dim-row" a:for="{{dims}}">
+          <view class="dim-head">
+            <text class="dim-name" style="color:{{item.color}}">{{item.short}}</text>
+            <text class="dim-score">
+              {{item.scoreText}}<text class="dim-bar" a:if="{{item.bar !== null}}"> / {{item.bar}}</text>
+            </text>
+          </view>
+          <view class="bar-track">
+            <view
+              class="bar-fill"
+              style="width:{{item.score}}%;background:{{item.color}}"
+            />
+            <view
+              class="bar-mark"
+              a:if="{{item.bar !== null}}"
+              style="left:{{item.bar}}%"
+            />
+          </view>
+          <view class="dim-gap" a:if="{{item.gap > 0}}">还差 {{item.gap}} 分</view>
+          <view class="dim-gap ok" a:elif="{{item.bar !== null}}">已达标</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" a:if="{{topGaps.length > 0}}">
+      <view class="card-title">优先补齐</view>
+      <view class="card-desc">按「差距 × 岗位权重」排序</view>
+      <view class="gap-row" a:for="{{topGaps}}">
+        <text class="gap-name">{{item.skill}}</text>
+        <text class="gap-num">{{item.current}} / {{item.bar}}</text>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <view class="btn" onTap="openPath">查看完整职业路径</view>
+      <view class="btn ghost" onTap="load">刷新</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,135 @@
+<view class="wrap">
+  <view class="page-head">
+    <view class="page-title">今日任务</view>
+    <view class="page-sub">原生页。完成与打卡在这里做，排周计划去 Web 端</view>
+  </view>
+
+  <view class="card" a:if="{{loading}}">
+    <view class="card-title">正在读取</view>
+  </view>
+
+  <view class="card" a:elif="{{errorText}}">
+    <view class="card-title">{{errorText}}</view>
+    <view class="card-desc">确认 Web 服务已启动，且已在 Web 端登录过</view>
+    <view class="btn-row"><view class="btn" onTap="load">重试</view></view>
+  </view>
+
+  <block a:else>
+    <view class="metric-row">
+      <view class="metric-box">
+        <view class="metric-num">{{week.doneHours}}<text class="metric-cap">h</text></view>
+        <view class="metric-cap">本周已完成</view>
+      </view>
+      <view class="metric-box">
+        <view class="metric-num info">{{week.plannedHours}}/{{week.budgetHours}}</view>
+        <view class="metric-cap">已排 / 可投入</view>
+      </view>
+      <view class="metric-box">
+        <view class="metric-num {{checkin.streak >= 7 ? 'ok' : 'accent'}}">{{checkin.streak}}</view>
+        <view class="metric-cap">连续打卡（天）</view>
+      </view>
+    </view>
+
+    <view class="notice" a:if="{{stats.overdue > 0}}">
+      有 {{stats.overdue}} 个任务已过期。过期不是失败，
+      重新排到本周或直接放弃都比一直挂着好。
+    </view>
+
+    <!-- 打卡 -->
+    <view class="card">
+      <view class="card-title">{{checkin.checkedToday ? '更新今日打卡' : '今日打卡'}}</view>
+      <view class="card-desc">今天投入了多少分钟</view>
+      <view class="mood-row">
+        <view
+          class="mood {{minutes === item ? 'on' : ''}}"
+          a:for="{{minuteOptions}}"
+          onTap="pickMinutes"
+          data-v="{{item}}"
+        >{{item}} 分钟</view>
+      </view>
+      <view class="card-desc" style="margin-top:16rpx">状态怎么样</view>
+      <view class="mood-row">
+        <view
+          class="mood {{mood === item.key ? 'on' : ''}}"
+          a:for="{{moods}}"
+          onTap="pickMood"
+          data-k="{{item.key}}"
+        >{{item.emoji}} {{item.label}}</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn" onTap="doCheckin">{{checkin.checkedToday ? '更新' : '打卡'}}</view>
+      </view>
+      <view class="task-accept" a:if="{{checkinMsg}}">{{checkinMsg}}</view>
+
+      <view class="heat-row">
+        <view
+          class="heat-cell"
+          a:for="{{heat}}"
+          style="{{item.style}}"
+        />
+      </view>
+      <view class="card-desc" style="margin-top:8rpx">最近 14 天，颜色越亮投入越多</view>
+    </view>
+
+    <!-- 分段 -->
+    <view class="seg-row">
+      <view class="seg {{seg === 'active' ? 'on' : ''}}" onTap="switchSeg" data-s="active">
+        待办 {{tasks.length}}
+      </view>
+      <view class="seg {{seg === 'done' ? 'on' : ''}}" onTap="switchSeg" data-s="done">
+        本周已完成 {{doneThisWeek.length}}
+      </view>
+    </view>
+
+    <!-- 待办 -->
+    <block a:if="{{seg === 'active'}}">
+      <view class="empty" a:if="{{tasks.length === 0}}">
+        没有待办任务。去 Web 端点「生成本周计划」把学习单元拆成这周能做完的任务。
+      </view>
+      <view
+        class="task-item {{item.isOverdue ? 'overdue' : (item.isToday ? 'today' : '')}}"
+        a:for="{{tasks}}"
+        a:key="id"
+      >
+        <view class="task-title">{{item.title}}</view>
+        <view class="task-meta">
+          {{item.estHours}} 小时
+          <text a:if="{{item.dueDate}}"> · 截止 </text>
+          <text a:if="{{item.isOverdue}}" class="warn">{{item.dueDate}}（已过期）</text>
+          <text a:elif="{{item.isToday}}" class="soon">今天</text>
+          <text a:elif="{{item.dueDate}}">{{item.dueDate}}</text>
+          <text a:if="{{item.status === 'doing'}}"> · 进行中</text>
+        </view>
+        <view class="task-accept" a:if="{{item.acceptance}}">
+          验收：{{item.acceptance}}
+        </view>
+        <view class="task-actions">
+          <view
+            class="btn small ghost"
+            a:if="{{item.status !== 'doing'}}"
+            onTap="setDoing"
+            data-id="{{item.id}}"
+          >开始做</view>
+          <view class="btn small" onTap="setDone" data-id="{{item.id}}" data-h="{{item.estHours}}">
+            完成
+          </view>
+          <view class="btn small danger" onTap="setDropped" data-id="{{item.id}}">放弃</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已完成 -->
+    <block a:else>
+      <view class="empty" a:if="{{doneThisWeek.length === 0}}">本周还没有完成的任务</view>
+      <view class="task-item done" a:for="{{doneThisWeek}}" a:key="id">
+        <view class="task-title strike">{{item.title}}</view>
+        <view class="task-meta">{{item.estHours}} 小时 · {{item.dueDate}}</view>
+      </view>
+    </block>
+
+    <view class="btn-row">
+      <view class="btn ghost" onTap="openTasksWeb">去 Web 端排周计划</view>
+      <view class="btn ghost" onTap="load">刷新</view>
+    </view>
+  </block>
+</view>

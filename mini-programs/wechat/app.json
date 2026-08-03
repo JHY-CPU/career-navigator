@@ -1,10 +1,26 @@
 {
-  "pages": ["pages/index/index", "pages/webview/webview"],
+  "pages": [
+    "pages/index/index",
+    "pages/radar/radar",
+    "pages/tasks/tasks",
+    "pages/webview/webview"
+  ],
   "window": {
     "navigationBarTitleText": "AI 职业导航",
     "navigationBarBackgroundColor": "#0b1020",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#0b1020"
+  },
+  "tabBar": {
+    "color": "#6b7896",
+    "selectedColor": "#2dd4bf",
+    "backgroundColor": "#141b2e",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/radar/radar", "text": "雷达图" },
+      { "pagePath": "pages/tasks/tasks", "text": "任务" }
+    ]
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

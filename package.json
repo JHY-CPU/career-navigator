@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test \"tests/*.test.ts\"",
+    "test": "node mini-programs/sync-shared.js --check && tsx --test \"tests/*.test.ts\"",
     "test:e2e": "tsx scripts/e2e-check.ts",
     "mcp": "tsx scripts/mcp-stdio.ts",
     "kb:export": "tsx scripts/kb-export.ts",
-    "kb:eval": "tsx scripts/kb-eval.ts"
+    "kb:eval": "tsx scripts/kb-eval.ts",
+    "mini:sync": "node mini-programs/sync-shared.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
