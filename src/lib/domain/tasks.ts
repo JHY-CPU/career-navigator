@@ -233,112 +233,121 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
     // 截止日期在本周内错开分布，避免全堆在周末
     let dayOffset = 1;
 
-    for (const u of units) {
-      if (remaining <= 0.5) {
-        skipped.push({
-          title:
-            unitTitleCounts.get(u.title)! > 1
-              ? `${u.title}（阶段 ${u.phase_seq}）`
-              : u.title,
-          estHours: u.est_hours,
-        });
-        continue;
-      }
-
-      const resources = parseJson<Array<{ title: string; kind: string; hours: number }>>(
-        u.resources,
-        []
-      );
-
-      // 同一技能可能在多个阶段各有一个单元（达标线不同）。
-      // 报告里只写技能名会让人以为是同一件事重复出现，
-      // 加上阶段号才分得清。
-      const unitLabel =
+    /**
+     * 预先算好每个单元的切块参数
+     *
+     * 同一技能可能在多个阶段各有一个单元（达标线不同），
+     * 报告里只写技能名会让人以为是同一件事重复出现，重名时加阶段号。
+     */
+    const plans = units.map((u) => ({
+      unit: u,
+      label:
         unitTitleCounts.get(u.title)! > 1
           ? `${u.title}（阶段 ${u.phase_seq}）`
-          : u.title;
+          : u.title,
+      chunkCount: Math.max(1, Math.ceil(u.est_hours / MAX_TASK_HOURS)),
+      perChunk:
+        Math.round(
+          (u.est_hours / Math.max(1, Math.ceil(u.est_hours / MAX_TASK_HOURS))) * 10
+        ) / 10,
+      resources: parseJson<Array<{ title: string; kind: string; hours: number }>>(
+        u.resources,
+        []
+      ),
+      scheduled: 0,
+    }));
 
-      // 把单元切成不超过 4 小时的块
-      const chunkCount = Math.max(1, Math.ceil(u.est_hours / MAX_TASK_HOURS));
-      const perChunk = Math.round((u.est_hours / chunkCount) * 10) / 10;
-      const thisWeekChunks = Math.min(
-        chunkCount,
-        MAX_CHUNKS_PER_UNIT_PER_WEEK
+    /** 排一块，放不下返回 false */
+    const scheduleChunk = (p: (typeof plans)[number]): boolean => {
+      // 必须完整放得下才排。原来允许最后一块超出预算（remaining < perChunk*0.6
+      // 才停），实测 10 小时预算排出 11 小时——与本模块「排一份做不完的计划
+      // 比不排更糟」的前提直接矛盾，所以宁可这周少排一块。
+      if (remaining < p.perChunk) return false;
+
+      const idx = p.scheduled;
+      const due = new Date(weekStart);
+      due.setDate(due.getDate() + Math.min(6, dayOffset));
+      dayOffset += 2;
+      if (dayOffset > 6) dayOffset = 1;
+
+      const res = p.resources[idx % Math.max(1, p.resources.length)];
+      const chunkTitle =
+        p.chunkCount === 1 ? p.unit.title : `${p.unit.title}（${idx + 1}/${p.chunkCount}）`;
+
+      const taskId = newId("t");
+      run(
+        `INSERT INTO tasks
+          (id, user_id, unit_id, title, detail, acceptance, est_hours,
+           difficulty, due_date, status, created_at, updated_at)
+         VALUES (?,?,?,?,?,?,?,?,?,'todo',?,?)`,
+        taskId,
+        userId,
+        p.unit.id,
+        chunkTitle,
+        res
+          ? `建议材料：${res.title}（${res.kind}，约 ${res.hours} 小时）`
+          : p.unit.objective,
+        // 验收标准必须可判定，不写「学完」
+        p.chunkCount === 1
+          ? `能向他人讲清「${p.unit.title}」的核心概念，并完成一个可运行的小例子`
+          : `完成本块对应的材料，并记录 3 条自己原来理解错的地方`,
+        p.perChunk,
+        // 难度按剩余差距粗估：差距大的更难
+        Math.min(5, Math.max(1, Math.ceil(p.unit.est_hours / 8))),
+        due.toISOString().slice(0, 10),
+        ts,
+        ts
       );
-      // 本单元这周实际排进去了几块。记账统一放在循环结束后做一次，
-      // 放在循环里会每轮都记一条，产生重复条目。
-      let scheduledThisUnit = 0;
+      remaining -= p.perChunk;
+      p.scheduled++;
 
-      for (let i = 0; i < thisWeekChunks; i++) {
-        if (remaining < perChunk * 0.6) break;
+      created.push({
+        id: taskId,
+        unitId: p.unit.id,
+        unitTitle: p.unit.title,
+        title: chunkTitle,
+        detail: null,
+        acceptance: null,
+        estHours: p.perChunk,
+        difficulty: 2,
+        dueDate: due.toISOString().slice(0, 10),
+        status: "todo",
+        completedAt: null,
+        actualHours: null,
+        createdAt: ts,
+      });
+      return true;
+    };
 
-        const due = new Date(weekStart);
-        due.setDate(due.getDate() + Math.min(6, dayOffset));
-        dayOffset += 2;
-        if (dayOffset > 6) dayOffset = 1;
-
-        const res = resources[i % Math.max(1, resources.length)];
-        const chunkTitle =
-          chunkCount === 1
-            ? u.title
-            : `${u.title}（${i + 1}/${chunkCount}）`;
-
-        const taskId = newId("t");
-        run(
-          `INSERT INTO tasks
-            (id, user_id, unit_id, title, detail, acceptance, est_hours,
-             difficulty, due_date, status, created_at, updated_at)
-           VALUES (?,?,?,?,?,?,?,?,?,'todo',?,?)`,
-          taskId,
-          userId,
-          u.id,
-          chunkTitle,
-          res
-            ? `建议材料：${res.title}（${res.kind}，约 ${res.hours} 小时）`
-            : u.objective,
-          // 验收标准必须可判定，不写「学完」
-          chunkCount === 1
-            ? `能向他人讲清「${u.title}」的核心概念，并完成一个可运行的小例子`
-            : `完成本块对应的材料，并记录 3 条自己原来理解错的地方`,
-          perChunk,
-          // 难度按剩余差距粗估：差距大的更难
-          Math.min(5, Math.max(1, Math.ceil(u.est_hours / 8))),
-          due.toISOString().slice(0, 10),
-          ts,
-          ts
-        );
-        remaining -= perChunk;
-
-        created.push({
-          id: taskId,
-          unitId: u.id,
-          unitTitle: u.title,
-          title: chunkTitle,
-          detail: null,
-          acceptance: null,
-          estHours: perChunk,
-          difficulty: 2,
-          dueDate: due.toISOString().slice(0, 10),
-          status: "todo",
-          completedAt: null,
-          actualHours: null,
-          createdAt: ts,
-        });
-        scheduledThisUnit++;
+    // ── 两轮分配：先广度，再深度 ────────────────────────
+    // 单轮顺序分配会让第一个单元把预算吃掉大半（两块 4 小时就占了 8/10），
+    // 剩下的额度放不下任何一块，结果整周只覆盖一个单元。
+    // 先给每个单元各排一块保证广度，再用剩余额度补第二块。
+    for (const p of plans) {
+      if (remaining < p.perChunk) continue;
+      scheduleChunk(p);
+    }
+    for (const p of plans) {
+      if (p.scheduled === 0) continue;
+      const cap = Math.min(p.chunkCount, MAX_CHUNKS_PER_UNIT_PER_WEEK);
+      while (p.scheduled < cap && scheduleChunk(p)) {
+        // scheduleChunk 内部会自增 scheduled 并扣减 remaining
       }
+    }
 
-      if (scheduledThisUnit > 0) {
-        // 有任务了才标为进行中
-        run(`UPDATE learning_units SET status = 'active' WHERE id = ?`, u.id);
-        if (chunkCount > scheduledThisUnit) {
+    // ── 记账 ────────────────────────────────────────────
+    for (const p of plans) {
+      if (p.scheduled > 0) {
+        run(`UPDATE learning_units SET status = 'active' WHERE id = ?`, p.unit.id);
+        if (p.chunkCount > p.scheduled) {
           deferred.push({
-            title: unitLabel,
-            remainingChunks: chunkCount - scheduledThisUnit,
+            title: p.label,
+            remainingChunks: p.chunkCount - p.scheduled,
           });
         }
       } else {
-        // 一块都没排上：是工时不够，不是节奏限制
-        skipped.push({ title: unitLabel, estHours: u.est_hours });
+        // 一块都没排上：工时不够，不是节奏限制
+        skipped.push({ title: p.label, estHours: p.unit.est_hours });
       }
     }
 
