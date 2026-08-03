@@ -7,6 +7,7 @@
 import { db } from "./client";
 import { CORE_SCHEMA } from "./schema-core";
 import { GRAPH_SCHEMA } from "./schema-graph";
+import { EVIDENCE_SCHEMA } from "./schema-evidence";
 
 export const SCHEMA_VERSION = 1;
 
@@ -22,6 +23,7 @@ export function migrate(): { version: number; tables: number } {
 
   db.exec(CORE_SCHEMA);
   db.exec(GRAPH_SCHEMA);
+  db.exec(EVIDENCE_SCHEMA);
 
   db.prepare(
     `INSERT OR IGNORE INTO schema_version (version, applied_at) VALUES (?, ?)`

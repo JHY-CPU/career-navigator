@@ -15,7 +15,8 @@ export type MockIntent =
   | "trend_analysis"
   | "companion_chat"
   | "memory_extract"
-  | "week_review";
+  | "week_review"
+  | "evidence_probe";
 
 type Fixture = (json: boolean) => string;
 
@@ -299,6 +300,32 @@ const weekReview: Fixture = (json) => {
   return json ? j(data) : data.summary;
 };
 
+// ── 证据追问 ──────────────────────────────────────────────
+// 兜底也只出问题不代写，与真实模型的行为约束保持一致
+const evidenceProbe: Fixture = (json) => {
+  const data = {
+    questions: [
+      {
+        question: "这件事里哪一部分是你独立做的，哪部分是协作完成的？",
+        why: "面试官需要区分个人贡献与团队成果",
+      },
+      {
+        question: "当时有哪几个可选方案，你为什么排除了其他的？",
+        why: "取舍依据比做了什么更能体现判断力",
+      },
+      {
+        question: "结果用什么指标衡量？改动前后各是多少？",
+        why: "没有数字的结果在面试里几乎无法被采信",
+      },
+    ],
+    vagueSpots: [],
+    readiness: "thin",
+  };
+  return json
+    ? j(data)
+    : "当前为降级模式，仅给出通用追问。配置模型 Key 后会针对你的草稿逐句指出问题。";
+};
+
 export const MOCK_FIXTURES: Record<MockIntent, Fixture> = {
   resume_parse: resumeParse,
   profile_radar: profileRadar,
@@ -310,4 +337,5 @@ export const MOCK_FIXTURES: Record<MockIntent, Fixture> = {
   companion_chat: companionChat,
   memory_extract: memoryExtract,
   week_review: weekReview,
+  evidence_probe: evidenceProbe,
 };

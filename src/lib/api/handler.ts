@@ -74,6 +74,27 @@ export function authed<T>(
   };
 }
 
+/**
+ * 需要登录、但返回非 JSON 响应的处理器
+ *
+ * 用于文件下载这类要自己控制 Content-Type 与 Content-Disposition 的接口。
+ * 错误路径仍然走 errorResponse 返回 JSON——下载失败时给一段 JSON 错误
+ * 比给一个坏文件好排查。
+ */
+export function authedRaw(
+  fn: (user: CurrentUser) => Promise<Response> | Response
+): () => Promise<Response> {
+  return async () => {
+    try {
+      ensureDb();
+      const user = await requireUser();
+      return await fn(user);
+    } catch (err) {
+      return errorResponse(err);
+    }
+  };
+}
+
 /** 需要登录 + 请求体校验的写处理器 */
 export function authedBody<S extends z.ZodType, T>(
   schema: S,
