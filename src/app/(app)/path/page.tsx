@@ -76,6 +76,14 @@ export default function PathPage() {
   const [notice, setNotice] = useState<string[] | null>(null);
   const [degraded, setDegraded] = useState(false);
 
+  /**
+   * load 不能依赖 activePhase
+   *
+   * 原来 useCallback 的依赖里有 activePhase，而 useEffect 依赖 load，
+   * 于是 activePhase 一变 → load 换身份 → effect 重跑 → 重新拉整条路径。
+   * 结果是「点一下阶段标签就发一次网络请求」，挂载时还会多拉一次。
+   * 用函数式更新读取上一个值，依赖里就不需要它了。
+   */
   const load = useCallback(() => {
     fetch("/api/path")
       .then((r) => (r.status === 401 ? null : r.json()))
@@ -85,12 +93,14 @@ export default function PathPage() {
           return;
         }
         setData(d);
-        if (d.path?.phases?.length && !activePhase) {
-          setActivePhase(d.path.phases[0].id);
+        const first = d.path?.phases?.[0]?.id;
+        if (first) {
+          // 已选中的阶段不覆盖，否则刷新后会跳回第一个阶段
+          setActivePhase((prev) => prev ?? first);
         }
       })
       .catch(() => setError("加载失败"));
-  }, [router, activePhase]);
+  }, [router]);
 
   useEffect(() => {
     load();
