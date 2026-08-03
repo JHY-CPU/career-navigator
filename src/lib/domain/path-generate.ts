@@ -223,6 +223,27 @@ export async function generatePath(
 
   const best = routes[0];
   const phases = planPhases(best, userId, constraints.weeklyHours);
+
+  /**
+   * 阶段为空就不该返回成功
+   *
+   * 实测目标岗位 id 不存在时，这里会产出 0 个阶段，
+   * 而接口仍返回 ok:true 加一个标题——用户看到「生成成功」
+   * 却拿到一份没有任何内容的路径，也不知道该去修什么。
+   * 明确报错并说明可能原因，比给一份空壳好。
+   */
+  if (phases.length === 0) {
+    const roleExists = one<{ id: string }>(
+      `SELECT id FROM roles WHERE id = ?`,
+      opts.targetRoleId
+    );
+    throw new Error(
+      roleExists
+        ? "无法为该目标岗位生成阶段：你的技能自评已覆盖该岗位的全部要求，" +
+          "没有需要补齐的差距。可以换一个更高层级的目标岗位再试。"
+        : `目标岗位「${opts.targetRoleId}」不存在，请重新选择目标岗位。`
+    );
+  }
   const horizonYears =
     opts.horizonYears ??
     Math.max(3, Math.min(5, Math.ceil((phases.at(-1)?.endMonth ?? 24) / 12)));

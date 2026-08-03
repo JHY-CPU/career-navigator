@@ -151,6 +151,21 @@ export function saveProfilePatch(
       );
     }
 
+      // 目标岗位必须真实存在。
+    // 实测写入一个不存在的 role_id 后：匹配度 0、无基准、无岗位无课程，
+    // 生成路径还会返回 ok:true 但阶段数为 0——用户看到「生成成功」
+    // 却拿到一份空路径。外键在这里挡不住（target_role_id 允许为 NULL），
+    // 所以在写入前显式校验。
+    if (patch.target_role_id !== undefined && patch.target_role_id !== null) {
+      const exists = one<{ id: string }>(
+        `SELECT id FROM roles WHERE id = ?`,
+        patch.target_role_id
+      );
+      if (!exists) {
+        throw new Error(`目标岗位「${patch.target_role_id}」不存在`);
+      }
+    }
+
     if (patch.skills && patch.skills.length > 0) {
       // 同一请求里重复提交同一技能要先去重，保留最后一个值。
       // 不去重的话两条记录时间戳相同，被丢弃的旧值仍会参与维度均分计算——

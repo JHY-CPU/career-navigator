@@ -123,6 +123,27 @@ export const GET = authed((user) => {
   };
 });
 
+/**
+ * 截止日期必须是真实的 YYYY-MM-DD
+ *
+ * 原来只限了长度，"not-a-date" 能存进去。后果是日期比较全失效：
+ * markOverdue 用 due_date < today 做字符串比较，"n" > "2" 所以永远不会
+ * 被判为过期；界面上还会直接显示「截止 not-a-date」。
+ * 校验到「能被解析成同一天」为止，顺手挡掉 2026-02-31 这类假日期。
+ */
+const DueDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "日期格式应为 YYYY-MM-DD")
+  .refine((v) => {
+    const d = new Date(`${v}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return false;
+    // 2026-02-31 会被 Date 规整成 3 月 3 日，回写比较即可识别
+    const back = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+      d.getDate()
+    ).padStart(2, "0")}`;
+    return back === v;
+  }, "日期不存在");
+
 const ActionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("generate_week") }),
   z.object({
@@ -137,12 +158,12 @@ const ActionSchema = z.discriminatedUnion("action", [
     detail: z.string().max(500).optional(),
     acceptance: z.string().max(300).optional(),
     estHours: z.number().min(0.5).max(40),
-    dueDate: z.string().max(20).optional(),
+    dueDate: DueDateSchema.optional(),
   }),
   z.object({
     action: z.literal("reschedule"),
     taskId: z.string().min(1),
-    dueDate: z.string().min(8).max(20),
+    dueDate: DueDateSchema,
   }),
 ]);
 

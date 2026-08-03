@@ -170,6 +170,23 @@ describe("授权状态在时间戳相同时仍然正确", () => {
   });
 });
 
+describe("目标岗位必须真实存在", () => {
+  test("写入不存在的 role_id 被拒绝", () => {
+    // 实测写入后：匹配度 0、无基准、无岗位无课程，生成路径还返回 ok:true
+    // 但阶段数为 0——用户看到「生成成功」却拿到一份空路径，
+    // 且不知道该去修什么。外键挡不住（该列允许 NULL），只能显式校验。
+    assert.throws(
+      () => saveProfilePatch(USER, { target_role_id: "role_does_not_exist" }),
+      /不存在/
+    );
+  });
+
+  test("合法的 role_id 正常写入", () => {
+    const r = saveProfilePatch(USER, { target_role_id: "role_ai_app" });
+    assert.ok(r.updatedFields.includes("目标岗位"));
+  });
+});
+
 describe("学习单元状态可双向变化", () => {
   const unitStatus = (id: string) =>
     one<{ status: string }>(`SELECT status FROM learning_units WHERE id = ?`, id)

@@ -117,7 +117,7 @@ export default function OnboardingPage() {
     try {
       const patch = draftToPatch(draft, current.key as StepKey);
 
-      // 兴趣测评单独换算成六维分数
+      // 兴趣测评单独换算成六维分数（下方）
       if (current.key === "interests") {
         const answered = Object.keys(draft.riasec).length;
         if (answered > 0) {
