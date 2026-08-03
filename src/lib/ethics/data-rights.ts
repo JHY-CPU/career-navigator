@@ -8,6 +8,7 @@
  * 删用户即级联清掉画像、任务、对话、记忆、审计日志。
  */
 import { all, one, run, tx, parseJson, nowIso } from "@/lib/db/query";
+import { toLocalDate } from "@/lib/domain/pacing";
 
 /** 会被导出与删除的表清单，同时作为界面上的明示内容 */
 export const USER_DATA_TABLES = [
@@ -243,7 +244,7 @@ export function usageStats(userId: string): {
   shouldWarn: boolean;
   warnText: string | null;
 } {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = toLocalDate(new Date());
 
   const totalMessages =
     one<{ c: number }>(

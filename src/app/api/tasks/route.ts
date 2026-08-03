@@ -16,6 +16,7 @@ import {
 import { run, one, newId, nowIso } from "@/lib/db/query";
 import { decayWarnings } from "@/lib/domain/trends";
 import { readConstraints } from "@/lib/domain/path-recall";
+import { toLocalDate } from "@/lib/domain/pacing";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,7 +53,7 @@ export const GET = authed((user) => {
     });
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = toLocalDate(new Date());
   const dueToday = tasks.filter(
     (t) => t.dueDate === today && ["todo", "doing"].includes(t.status)
   );

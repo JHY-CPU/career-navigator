@@ -35,12 +35,58 @@ MCP（Model Context Protocol）解决的正是这件事：它让智能体能以�
 
 自描述：浏览器直接打开 `GET /api/mcp` 可看到工具清单与 JSON Schema。
 
+#### 鉴权
+
+这个端点能读用户画像、能写任务，公网暴露必须鉴权。用共享密钥而非 OAuth：
+调用方是服务端（平台智能体、本机 MCP 客户端），不是浏览器里的终端用户，
+没有授权码回跳的场景。
+
+配置环境变量（至少 16 位）：
+
+```bash
+# 生成一个
+node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
+```
+
+```
+MCP_SHARED_SECRET=生成出来的值
+```
+
+调用时二选一：
+
+```
+Authorization: Bearer <MCP_SHARED_SECRET>
+X-MCP-Secret: <MCP_SHARED_SECRET>
+```
+
+支持两种是因为有些平台只允许配自定义 header，不能改 Authorization。
+
+行为说明：
+
+| 情况 | 结果 |
+| --- | --- |
+| 未配置密钥 + 开发环境 | 放行，本机演示不用配 |
+| 未配置密钥 + 生产环境 | 返回 500 并拒绝服务，防止忘配就上线 |
+| 密钥不足 16 位 | 返回 500，太短的密钥等于没有 |
+| 无凭证 / 凭证错误 | 401，带 `WWW-Authenticate` 头，JSON-RPC 错误码 `-32001` |
+| `GET /api/mcp` | 不鉴权。只返回工具结构不含用户数据，保持开放便于配错时自查 |
+
+密钥比较用 SHA-256 后 `timingSafeEqual`，避免逐位比较的时序侧信道，
+同时哈希后长度恒定，不泄露真实密钥长度。
+
+`GET /api/mcp` 会返回密钥指纹（SHA-256 前 8 位），用来核对两端是否配了
+同一个密钥，不回显密钥本身。
+
+stdio 方式不校验密钥：进程由本机客户端直接拉起，能启动这个进程的人
+已经能读本机数据库文件了，再加一层密钥挡不住任何人。
+
 握手示例：
 
 ```bash
 curl -X POST http://localhost:3000/api/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer $MCP_SHARED_SECRET" \
   -d '{
     "jsonrpc": "2.0", "id": 1, "method": "initialize",
     "params": {
@@ -70,6 +116,7 @@ curl -X POST http://localhost:3000/api/mcp \
 curl -X POST http://localhost:3000/api/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer $MCP_SHARED_SECRET" \
   -d '{
     "jsonrpc": "2.0", "id": 2, "method": "tools/call",
     "params": {
@@ -143,7 +190,11 @@ npm run mcp
 1. 登录 https://b.tbox.cn，进入企业版工作空间
 2. 新建智能体，模型选百灵或通义千问
 3. 挂载知识库（先运行 `npm run kb:export` 导出，见 `kb-export/README.md`）
-4. 在「工具」或「插件」配置里添加 MCP Server，填入 `https://你的域名/api/mcp`
+4. 在「工具」或「插件」配置里添加 MCP Server：
+   - 地址填 `https://你的域名/api/mcp`
+   - 请求头加 `Authorization: Bearer <你设置的 MCP_SHARED_SECRET>`
+   - 若平台不支持自定义 Authorization，改用 `X-MCP-Secret` 头
+   - 配好后打开 `https://你的域名/api/mcp` 核对返回的密钥指纹是否与本地一致
 5. 在系统提示词里说明工具用途，例如：
 
 ```
@@ -160,10 +211,13 @@ npm run mcp
 6. 配置本系统的环境变量，让对话也能反向经过平台：
 
 ```
-TBOX_ENDPOINT=平台提供的智能体调用地址
-TBOX_API_KEY=平台密钥
+TBOX_AGENT_ENDPOINT=平台提供的智能体调用地址
+TBOX_AGENT_KEY=平台密钥
 TBOX_AGENT_ID=智能体 ID
 TBOX_AGENT_NAME=智能体展示名
+
+# MCP 端点鉴权，部署到公网前必须配
+MCP_SHARED_SECRET=至少 16 位的随机值
 ```
 
 配置后 `POST /api/agent/proxy` 会转发给平台智能体；未配置则直连大模型，
@@ -181,4 +235,12 @@ get_skill_gaps    → 返回匹配度 39%，缺口 RAG 12/75、Agent 编排 10/7
 get_progress      → 返回 3 个待办任务及各自验收标准、技能半衰期预警
 create_task       → 创建成功，中文标题与验收标准正确存储（UTF-8 无乱码）
 不存在的用户       → isError: true，提示「未找到用户」
+
+配置 MCP_SHARED_SECRET 后：
+GET /api/mcp      → 200，required: true，返回密钥指纹（不回显密钥）
+无凭证 POST        → 401 + WWW-Authenticate 头，JSON-RPC 错误码 -32001
+错误凭证           → 401
+等长但内容不同的凭证 → 401（时序恒定比较）
+Bearer 正确凭证    → 200，6 个工具正常返回
+X-MCP-Secret 凭证 → 200
 ```

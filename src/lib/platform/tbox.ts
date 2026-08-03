@@ -21,8 +21,13 @@ export interface TboxConfig {
 }
 
 export function readTboxConfig(): TboxConfig | null {
-  const endpoint = process.env.TBOX_ENDPOINT;
-  const apiKey = process.env.TBOX_API_KEY;
+  // 变量名与 .env.example 保持一致。曾经这里读的是 TBOX_ENDPOINT /
+  // TBOX_API_KEY，而模板里写的是 TBOX_AGENT_ENDPOINT / TBOX_AGENT_KEY，
+  // 名字对不上会导致「照模板填了却不生效」且没有任何报错。
+  // 同时兼容旧名，避免已经按旧名配过的环境突然失效。
+  const endpoint =
+    process.env.TBOX_AGENT_ENDPOINT ?? process.env.TBOX_ENDPOINT;
+  const apiKey = process.env.TBOX_AGENT_KEY ?? process.env.TBOX_API_KEY;
   const agentId = process.env.TBOX_AGENT_ID;
   if (!endpoint || !apiKey || !agentId) return null;
   return {

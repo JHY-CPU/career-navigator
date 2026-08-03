@@ -21,6 +21,7 @@ import {
   cx,
 } from "@/components/ui/primitives";
 import { NumberInput, TextInput } from "@/components/ui/form";
+import { toLocalDate } from "@/lib/domain/pacing";
 
 interface Task {
   id: string;
@@ -159,7 +160,7 @@ export default function TasksPage() {
     { key: "done", label: "已完成", tasks: data.tasks.filter((t) => t.status === "done") },
   ];
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = toLocalDate(new Date());
   const checkedToday = data.checkins.recent.some((c) => c.date === today);
 
   return (
@@ -338,7 +339,7 @@ export default function TasksPage() {
                     {Array.from({ length: 14 }).map((_, i) => {
                       const d = new Date();
                       d.setDate(d.getDate() - (13 - i));
-                      const key = d.toISOString().slice(0, 10);
+                      const key = toLocalDate(d);
                       const rec = data.checkins.recent.find((c) => c.date === key);
                       return (
                         <div
@@ -478,7 +479,7 @@ function TaskCard({
   function nextFriday(): string {
     const d = new Date();
     d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7));
-    return d.toISOString().slice(0, 10);
+    return toLocalDate(d);
   }
 
   return (

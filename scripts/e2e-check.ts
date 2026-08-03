@@ -488,13 +488,50 @@ async function main() {
   const mij = mini.json as { ok?: boolean; overall?: number; targetRole?: string };
   ok("小程序摘要接口", mij.ok === true, `综合分 ${mij.overall}，目标 ${mij.targetRole}`);
 
+  // MCP 鉴权行为
+  const mcpMeta = await req("/api/mcp");
+  const mcpAuth = (mcpMeta.json as { auth?: { required: boolean; configured: boolean } }).auth;
+  ok("MCP 自描述不需要凭证", mcpMeta.status === 200,
+    mcpAuth?.required ? "已启用鉴权" : "未配置密钥（开发环境开放）");
+
+  const mcpHeaders: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json, text/event-stream",
+  };
+  const mcpSecret = process.env.MCP_SHARED_SECRET;
+  if (mcpSecret) mcpHeaders.Authorization = `Bearer ${mcpSecret}`;
+
+  if (mcpAuth?.required) {
+    // 启用鉴权时，验证无凭证确实会被拒
+    const noCred = await fetch(`${BASE}/api/mcp`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 99, method: "tools/list", params: {} }),
+    });
+    ok("无凭证调用被拒绝", noCred.status === 401, `状态 ${noCred.status}`);
+    ok("返回 WWW-Authenticate 头", Boolean(noCred.headers.get("www-authenticate")));
+
+    const badCred = await fetch(`${BASE}/api/mcp`, {
+      method: "POST",
+      headers: { ...mcpHeaders, Authorization: "Bearer wrong-secret-0000000000000000" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 98, method: "tools/list", params: {} }),
+    });
+    ok("错误凭证被拒绝", badCred.status === 401, `状态 ${badCred.status}`);
+
+    if (!mcpSecret) {
+      console.log(
+        "  跳过  MCP 工具调用 — 服务端启用了鉴权但未通过 MCP_SHARED_SECRET 提供凭证"
+      );
+    }
+  }
+
   // MCP 实际调用
   const mcpCall = await fetch(`${BASE}/api/mcp`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
-    },
+    headers: mcpHeaders,
     body: JSON.stringify({
       jsonrpc: "2.0",
       id: 1,
@@ -502,11 +539,16 @@ async function main() {
       params: { name: "get_role_trends", arguments: { risingOnly: true, limit: 3 } },
     }),
   });
-  const mcpJson2 = (await mcpCall.json()) as {
-    result?: { content?: Array<{ text: string }>; isError?: boolean };
-  };
-  ok("MCP 工具调用", mcpCall.ok && mcpJson2.result?.isError !== true,
-    (mcpJson2.result?.content?.[0]?.text ?? "").slice(0, 40));
+  if (!mcpAuth?.required || mcpSecret) {
+    const mcpJson2 = (await mcpCall.json()) as {
+      result?: { content?: Array<{ text: string }>; isError?: boolean };
+    };
+    ok(
+      "MCP 工具调用",
+      mcpCall.ok && mcpJson2.result?.isError !== true,
+      (mcpJson2.result?.content?.[0]?.text ?? "").slice(0, 40)
+    );
+  }
 
   // ── 删除数据（放最后，会失效会话）────────────────────
   section("[8] 数据主权");

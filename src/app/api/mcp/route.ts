@@ -16,12 +16,38 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { ensureDb } from "@/lib/db/migrate";
 import { createMcpServer, SERVER_INFO } from "@/lib/mcp/server";
 import { toolManifest } from "@/lib/mcp/tools";
+import { verifyMcpRequest, mcpAuthStatus } from "@/lib/mcp/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   ensureDb();
+
+  // 鉴权放在最前面：这个端点能读画像、能写任务，
+  // 校验之前不应该做任何数据库操作之外的事
+  const auth = verifyMcpRequest(request);
+  if (!auth.ok) {
+    return NextResponse.json(
+      {
+        jsonrpc: "2.0",
+        error: {
+          // -32001 用于鉴权类错误，与内部错误 -32603 区分开，
+          // 客户端能据此判断是该补凭证还是该重试
+          code: -32001,
+          message: auth.message,
+        },
+        id: null,
+      },
+      {
+        status: auth.status,
+        headers:
+          auth.status === 401
+            ? { "WWW-Authenticate": 'Bearer realm="career-navigator-mcp"' }
+            : {},
+      }
+    );
+  }
 
   const server = createMcpServer();
   const transport = new WebStandardStreamableHTTPServerTransport({
@@ -49,18 +75,28 @@ export async function POST(request: Request) {
   }
 }
 
-/** 自描述：浏览器直接打开就能看到工具清单 */
+/**
+ * 自描述：浏览器直接打开就能看到工具清单
+ *
+ * 刻意不对 GET 鉴权。它只返回工具名称与参数结构（这些在 docs 里也是公开的），
+ * 不含任何用户数据。保持开放的好处是配错密钥时还能打开这个页面自查——
+ * 连自描述都要凭证的话，排查会变成盲猜。
+ */
 export async function GET() {
   ensureDb();
+  const auth = mcpAuthStatus();
+
   return NextResponse.json({
     ok: true,
     server: SERVER_INFO,
     transport: "streamable-http (stateless)",
     endpoint: "/api/mcp",
     protocol: "MCP",
+    auth,
     note:
-      "POST 到本端点进行 JSON-RPC 通信。也可用 stdio 方式接入：" +
-      "npm run mcp（见 docs/mcp-integration.md）。",
+      "POST 到本端点进行 JSON-RPC 通信" +
+      (auth.required ? "，需带 Authorization: Bearer <MCP_SHARED_SECRET>" : "") +
+      "。也可用 stdio 方式接入：npm run mcp（见 docs/mcp-integration.md）。",
     tools: toolManifest(),
   });
 }

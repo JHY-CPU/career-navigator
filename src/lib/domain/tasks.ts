@@ -7,7 +7,7 @@
  */
 import { all, one, run, tx, newId, nowIso, parseJson } from "@/lib/db/query";
 import { readConstraints } from "./path-recall";
-import { ADAPT_THRESHOLDS, mondayOf } from "./pacing";
+import { ADAPT_THRESHOLDS, mondayOf, toLocalDate } from "./pacing";
 
 export interface TaskRow {
   id: string;
@@ -71,7 +71,7 @@ export function listTasks(userId: string): TaskRow[] {
 
 /** 把逾期未完成的任务自动标记为 overdue，供难度自适应参考 */
 export function markOverdue(userId: string): number {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = toLocalDate(new Date());
   const r = run(
     `UPDATE tasks SET status = 'overdue', updated_at = ?
      WHERE user_id = ? AND status IN ('todo','doing')
@@ -294,7 +294,7 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
         p.perChunk,
         // 难度按剩余差距粗估：差距大的更难
         Math.min(5, Math.max(1, Math.ceil(p.unit.est_hours / 8))),
-        due.toISOString().slice(0, 10),
+        toLocalDate(due),
         ts,
         ts
       );
@@ -310,7 +310,7 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
         acceptance: null,
         estHours: p.perChunk,
         difficulty: 2,
-        dueDate: due.toISOString().slice(0, 10),
+        dueDate: toLocalDate(due),
         status: "todo",
         completedAt: null,
         actualHours: null,
@@ -452,10 +452,10 @@ export function checkinStats(userId: string): CheckinStats {
   let streak = 0;
   const dates = new Set(rows.map((r) => r.date));
   const cursor = new Date();
-  if (!dates.has(cursor.toISOString().slice(0, 10))) {
+  if (!dates.has(toLocalDate(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
   }
-  while (dates.has(cursor.toISOString().slice(0, 10))) {
+  while (dates.has(toLocalDate(cursor))) {
     streak++;
     cursor.setDate(cursor.getDate() - 1);
   }
@@ -477,7 +477,7 @@ export function saveCheckin(
   userId: string,
   input: { minutes: number; mood?: string; note?: string; date?: string }
 ): CheckinStats {
-  const date = input.date ?? new Date().toISOString().slice(0, 10);
+  const date = input.date ?? toLocalDate(new Date());
   run(
     `INSERT INTO checkins (id, user_id, date, minutes, mood, note, created_at)
      VALUES (?,?,?,?,?,?,?)

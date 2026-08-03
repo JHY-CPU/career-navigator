@@ -17,7 +17,7 @@ import {
   type Radar,
 } from "./dimensions";
 import { profileSummary } from "./profile";
-import { ADAPT_THRESHOLDS, mondayOf } from "./pacing";
+import { ADAPT_THRESHOLDS, mondayOf, toLocalDate } from "./pacing";
 import { snapshotProfile } from "./profile-write";
 
 // ── 成长轨迹 ────────────────────────────────────────────────
@@ -176,7 +176,7 @@ export function weekStats(userId: string, weekStart?: string): WeekStats {
   const start = weekStart ?? mondayOf();
   const endDate = new Date(start);
   endDate.setDate(endDate.getDate() + 7);
-  const end = endDate.toISOString().slice(0, 10);
+  const end = toLocalDate(endDate);
 
   const tasks = all<{
     status: string;

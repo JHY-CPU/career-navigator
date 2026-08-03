@@ -21,11 +21,26 @@ export const ADAPT_THRESHOLDS = {
   minSampleSize: 3,
 } as const;
 
-/** 取某天所在周的周一（YYYY-MM-DD） */
+/**
+ * 按本地时间格式化为 YYYY-MM-DD
+ *
+ * 不能用 toISOString().slice(0,10)：它会先转成 UTC。
+ * 东八区在本地时间 08:00 之前，UTC 还是前一天，日期会整体前移一天。
+ * 实测本地周一 07:00 会被算成上一周的周日——早起打卡的用户
+ * 整周的边界都是错的，周计划和周复盘统计跟着全错。
+ */
+export function toLocalDate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+/** 取某天所在周的周一（YYYY-MM-DD，按本地时间） */
 export function mondayOf(d = new Date()): string {
   const day = d.getDay(); // 0 = 周日
   const diff = day === 0 ? -6 : 1 - day;
   const monday = new Date(d);
   monday.setDate(d.getDate() + diff);
-  return monday.toISOString().slice(0, 10);
+  return toLocalDate(monday);
 }
