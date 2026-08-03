@@ -293,11 +293,21 @@ export interface OrderedSkill {
   estHours: number;
 }
 
+/**
+ * @param achieved 前面阶段已经练到的水平 { skillId: score }。
+ *   多阶段路径里同一技能可能被多个岗位要求，达标线还不一样。
+ *   若每个阶段都从原始自评分算差距，会出两个毛病：
+ *     1. 工时重复计算——48→60 在阶段1算过，阶段2从 48 起又算一遍
+ *     2. 目标倒挂——阶段1 要求练到 72，阶段2 却要求 60，比前面还低
+ *   传入 achieved 后，差距从「已达成水平」起算，达标线低于已达成的
+ *   技能 gap 为 0，会被下面的 filter 直接剔除，不再出现在后续阶段。
+ */
 export function orderSkillsForRole(
   userId: string,
-  roleId: string
+  roleId: string,
+  achieved?: Record<string, number>
 ): OrderedSkill[] {
-  const skills = currentSkills(userId);
+  const skills = { ...currentSkills(userId), ...(achieved ?? {}) };
   const reqs = all<{
     skill_id: string;
     skill_name: string;

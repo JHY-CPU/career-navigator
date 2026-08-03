@@ -97,11 +97,20 @@ function planPhases(
   let cursor = 0;
   let seq = 1;
 
+  // 逐阶段累积「已练到的水平」，传给下一阶段做差距计算的起点。
+  // 不这样做会出现工时重复计算和后阶段目标低于前阶段的倒挂。
+  const achieved: Record<string, number> = {};
+
   // 每个转岗边对应一个阶段
   for (const edge of route.edges) {
-    const skills = orderSkillsForRole(userId, edge.to);
+    const skills = orderSkillsForRole(userId, edge.to, achieved);
     const hours = skills.reduce((s, k) => s + k.estHours, 0);
     const months = phaseMonths(hours, weeklyHours, edge.typicalMonths);
+
+    // 本阶段结束时，这些技能就练到各自的达标线了
+    for (const s of skills) {
+      achieved[s.skillId] = Math.max(achieved[s.skillId] ?? 0, s.bar);
+    }
 
     const roleName = one<{ name: string }>(
       `SELECT name FROM roles WHERE id = ?`,
