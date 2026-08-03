@@ -2,7 +2,8 @@
 import { NextResponse } from "next/server";
 import { ensureDb } from "@/lib/db/migrate";
 import { currentUser, clearSessionCookie } from "@/lib/auth/session";
-import { one, all } from "@/lib/db/query";
+import { one } from "@/lib/db/query";
+import { getConsents } from "@/lib/privacy/consent";
 import { llmStatus } from "@/lib/llm";
 
 export const runtime = "nodejs";
@@ -30,19 +31,10 @@ export async function GET() {
     ? one<{ name: string }>(`SELECT name FROM roles WHERE id = ?`, profile.target_role_id)
     : undefined;
 
-  // 每个 scope 取最新一条记录（授权可撤回，所以要看最后一次表态）
-  const consents: Record<string, boolean> = {};
-  for (const row of all<{ scope: string; granted: number }>(
-    `SELECT scope, granted FROM consents
-     WHERE user_id = ?
-       AND created_at = (
-         SELECT MAX(created_at) FROM consents c2
-         WHERE c2.user_id = consents.user_id AND c2.scope = consents.scope
-       )`,
-    user.id
-  )) {
-    consents[row.scope] = row.granted === 1;
-  }
+  // 直接复用 getConsents。这里原来自己写了一份「取最新授权」的查询，
+  // 是第二份实现，同样有时间戳相同返回多行的问题。
+  // 授权判定只应有一个来源——它决定接口能不能调模型。
+  const consents = getConsents(user.id);
 
   return NextResponse.json({
     authenticated: true,

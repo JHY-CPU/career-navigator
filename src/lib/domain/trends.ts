@@ -6,6 +6,7 @@
  * 不参与数值计算。这个分工避免了「模型编数字」的风险。
  */
 import { all, one } from "@/lib/db/query";
+import { LATEST_SKILL_SCORES_WITH_TIME } from "@/lib/db/latest";
 import type { DimensionKey } from "./dimensions";
 
 export interface RoleTrend {
@@ -141,17 +142,11 @@ export function decayWarnings(userId: string): DecayWarning[] {
     half_life_months: number;
     assessed_at: string;
   }>(
-    `SELECT REPLACE(sa.dimension, 'skill:', '') AS skill_id,
-            s.name AS skill_name, sa.score, s.half_life_months,
-            sa.created_at AS assessed_at
-     FROM skill_assessments sa
-     JOIN skills s ON s.id = REPLACE(sa.dimension, 'skill:', '')
-     INNER JOIN (
-       SELECT dimension, MAX(created_at) AS mx FROM skill_assessments
-       WHERE user_id = ? AND dimension LIKE 'skill:%' GROUP BY dimension
-     ) latest ON latest.dimension = sa.dimension AND latest.mx = sa.created_at
-     WHERE sa.user_id = ?`,
-    userId,
+    `SELECT REPLACE(latest.dimension, 'skill:', '') AS skill_id,
+            s.name AS skill_name, latest.score, s.half_life_months,
+            latest.created_at AS assessed_at
+     FROM (${LATEST_SKILL_SCORES_WITH_TIME}) latest
+     JOIN skills s ON s.id = REPLACE(latest.dimension, 'skill:', '')`,
     userId
   );
 

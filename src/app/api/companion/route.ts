@@ -108,12 +108,48 @@ export async function POST(request: Request) {
 
     // SSE 流式返回
     const encoder = new TextEncoder();
+    /**
+     * 客户端断开后 controller.enqueue 会抛错。
+     * 原来的写法有三重连锁问题：
+     *   1. 循环里 enqueue 抛错 → 跳到 catch → catch 里的 send 又抛错
+     *      → finally 里的 close 第三次抛错，最终变成未处理的拒绝
+     *   2. 已生成的回复没有落库——用户消息在流开始前就存了，
+     *      助手回复却丢了，历史里留下一条没有回答的用户消息，
+     *      下一轮把这条悬空消息发给模型
+     *   3. 断开后仍继续跑记忆提炼，白烧一次模型调用
+     * 所以用 closed 标记短路所有写操作，并把落库移到 finally。
+     */
+    let closed = false;
     const stream = new ReadableStream({
       async start(controller) {
-        const send = (event: string, data: unknown) => {
-          controller.enqueue(
-            encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
-          );
+        const send = (event: string, data: unknown): boolean => {
+          if (closed) return false;
+          try {
+            controller.enqueue(
+              encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
+            );
+            return true;
+          } catch {
+            // 客户端已断开，标记后不再尝试写入
+            closed = true;
+            return false;
+          }
+        };
+
+        let full = "";
+        let degraded = false;
+        let saved = false;
+
+        /** 保证助手回复只落库一次，且断开也要落 */
+        const persist = () => {
+          if (saved) return;
+          saved = true;
+          if (full.trim().length === 0) return;
+          try {
+            saveMessage(user.id, "assistant", full);
+          } catch (e) {
+            console.error("保存助手回复失败", e);
+          }
         };
 
         try {
@@ -124,8 +160,6 @@ export async function POST(request: Request) {
           });
 
           const iter = streamReply(user.id, message);
-          let full = "";
-          let degraded = false;
 
           while (true) {
             const { value, done } = await iter.next();
@@ -134,31 +168,53 @@ export async function POST(request: Request) {
               break;
             }
             full += value;
-            send("delta", { text: value });
+            // 客户端断开就停止拉取，避免继续消耗模型额度
+            if (!send("delta", { text: value })) {
+              await iter.return?.(undefined as never).catch(() => {});
+              break;
+            }
           }
 
-          saveMessage(user.id, "assistant", full);
+          persist();
 
-          // 记忆提炼放在回复之后，不阻塞用户看到回复
+          // 断开后不再做记忆提炼：那是一次额外的模型调用，
+          // 而且此时提炼结果也送不回前端
           let extracted: Array<{ kind: string; content: string }> = [];
-          try {
-            extracted = await extractMemories(user.id, message, full);
-          } catch {
-            extracted = [];
+          if (!closed) {
+            try {
+              extracted = await extractMemories(user.id, message, full);
+            } catch {
+              extracted = [];
+            }
           }
 
           send("done", {
             degraded,
             newMemories: extracted,
-            memories: listMemories(user.id),
+            memories: closed ? [] : listMemories(user.id),
           });
         } catch (err) {
+          // 出错前已生成的内容仍然要保留
+          persist();
           send("error", {
             message: err instanceof Error ? err.message : "对话失败",
           });
         } finally {
-          controller.close();
+          persist();
+          if (!closed) {
+            closed = true;
+            try {
+              controller.close();
+            } catch {
+              // 已经关掉了，忽略
+            }
+          }
         }
+      },
+
+      /** 客户端主动断开时触发 */
+      cancel() {
+        closed = true;
       },
     });
 

@@ -261,6 +261,28 @@ export async function scoreRun(
   const scenario = getScenario(row.scenario_key);
   if (!scenario) throw new Error("场景不存在");
 
+  /**
+   * 已评分过就直接返回存下来的结果，不重新评也不再回写雷达图
+   *
+   * 评分会按 30% 权重把成绩混进画像。没有这个闸门时，重复调用会反复
+   * 叠加——实测同一局评两次，不可替代性从 50 涨到 53 再涨到 55，
+   * 继续调下去会一路逼近场景得分。前端双击「评分」或网络重试都会触发。
+   */
+  if (row.status === "scored") {
+    const storedScores = parseJson<Record<string, number>>(row.scores, {});
+    const storedFeedback = parseJson<FeedbackReport | null>(row.feedback, null);
+    if (storedFeedback && Object.keys(storedScores).length > 0) {
+      return {
+        scores: storedScores,
+        feedback: storedFeedback,
+        radar: normalizeRadar(currentRadar(userId)),
+        degraded: false,
+      };
+    }
+    // 极端情况：状态是 scored 但结果缺失（比如中途崩过），
+    // 那就往下重新评一次，总比返回空白报告好
+  }
+
   const transcript = parseJson<TranscriptTurn[]>(row.transcript, []);
   const userTurns = transcript.filter((t) => t.role === "user");
 

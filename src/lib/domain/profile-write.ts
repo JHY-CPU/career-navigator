@@ -6,6 +6,10 @@
  */
 import { all, one, run, tx, newId, nowIso, parseJson } from "@/lib/db/query";
 import {
+  LATEST_SKILL_SCORES,
+  LATEST_DIMENSION_SCORES,
+} from "@/lib/db/latest";
+import {
   computeCompleteness,
   completenessBreakdown,
   nextBestAction,
@@ -57,15 +61,10 @@ function readFields(userId: string): ProfileFields {
 function recomputeDimensions(userId: string): void {
   const ts = nowIso();
   const rows = all<{ skill_id: string; score: number; dimension: string }>(
-    `SELECT REPLACE(sa.dimension, 'skill:', '') AS skill_id, sa.score, s.dimension
-     FROM skill_assessments sa
-     JOIN skills s ON s.id = REPLACE(sa.dimension, 'skill:', '')
-     INNER JOIN (
-       SELECT dimension, MAX(created_at) AS mx FROM skill_assessments
-       WHERE user_id = ? AND dimension LIKE 'skill:%' GROUP BY dimension
-     ) latest ON latest.dimension = sa.dimension AND latest.mx = sa.created_at
-     WHERE sa.user_id = ?`,
-    userId,
+    `SELECT REPLACE(latest.dimension, 'skill:', '') AS skill_id,
+            latest.score, s.dimension
+     FROM (${LATEST_SKILL_SCORES}) latest
+     JOIN skills s ON s.id = REPLACE(latest.dimension, 'skill:', '')`,
     userId
   );
 
@@ -153,7 +152,14 @@ export function saveProfilePatch(
     }
 
     if (patch.skills && patch.skills.length > 0) {
-      for (const [skillId, score] of patch.skills) {
+      // 同一请求里重复提交同一技能要先去重，保留最后一个值。
+      // 不去重的话两条记录时间戳相同，被丢弃的旧值仍会参与维度均分计算——
+      // 实测提交 sk_js=70 与 sk_js=20 后，hard_skill 被算成
+      // (70+20+60)/3=50，而正确答案是 (20+60)/2=40。
+      const deduped = new Map<string, number>();
+      for (const [skillId, score] of patch.skills) deduped.set(skillId, score);
+
+      for (const [skillId, score] of deduped) {
         run(
           `INSERT INTO skill_assessments
             (id, user_id, dimension, score, source, evidence, created_at)
@@ -167,7 +173,11 @@ export function saveProfilePatch(
           ts
         );
       }
-      updated.push(`${patch.skills.length} 项技能自评`);
+      const dupCount = patch.skills.length - deduped.size;
+      updated.push(
+        `${deduped.size} 项技能自评` +
+          (dupCount > 0 ? `（忽略了 ${dupCount} 项重复提交，保留最后一次的值）` : "")
+      );
       recomputeDimensions(userId);
     }
 
@@ -211,14 +221,8 @@ export function readProfile(userId: string) {
   );
 
   const skills = all<{ skill_id: string; score: number }>(
-    `SELECT REPLACE(sa.dimension, 'skill:', '') AS skill_id, sa.score
-     FROM skill_assessments sa
-     INNER JOIN (
-       SELECT dimension, MAX(created_at) AS mx FROM skill_assessments
-       WHERE user_id = ? AND dimension LIKE 'skill:%' GROUP BY dimension
-     ) latest ON latest.dimension = sa.dimension AND latest.mx = sa.created_at
-     WHERE sa.user_id = ?`,
-    userId,
+    `SELECT REPLACE(dimension, 'skill:', '') AS skill_id, score
+     FROM (${LATEST_SKILL_SCORES})`,
     userId
   );
 
@@ -245,13 +249,7 @@ export function readProfile(userId: string) {
 /** 保存一次画像快照，供今昔对比 */
 export function snapshotProfile(userId: string, label: string): void {
   const rows = all<{ dimension: string; score: number }>(
-    `SELECT sa.dimension, sa.score FROM skill_assessments sa
-     INNER JOIN (
-       SELECT dimension, MAX(created_at) AS mx FROM skill_assessments
-       WHERE user_id = ? AND dimension NOT LIKE 'skill:%' GROUP BY dimension
-     ) latest ON latest.dimension = sa.dimension AND latest.mx = sa.created_at
-     WHERE sa.user_id = ?`,
-    userId,
+    LATEST_DIMENSION_SCORES,
     userId
   );
   const radar = normalizeRadar(

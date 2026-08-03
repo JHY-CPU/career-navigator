@@ -9,6 +9,7 @@
  * 这不是提示，是硬性拦截。
  */
 import { all, run, newId, nowIso } from "@/lib/db/query";
+import { LATEST_CONSENTS } from "@/lib/db/latest";
 
 export const CONSENT_SCOPES = {
   profile: {
@@ -47,15 +48,11 @@ export const CONSENT_VERSION = "v1";
 
 /** 取每个 scope 的最新表态 */
 export function getConsents(userId: string): Record<string, boolean> {
+  // 用 latestPerGroup：时间戳相同时旧的 MAX(created_at) 写法会返回多行。
+  // 授权状态多返回一行的后果是「撤回后仍被判为已授权」，
+  // 这是安全相关的，不能靠 JS 侧「最后一个覆盖前一个」碰运气
   const rows = all<{ scope: string; granted: number }>(
-    `SELECT c.scope, c.granted
-     FROM consents c
-     INNER JOIN (
-       SELECT scope, MAX(created_at) AS mx
-       FROM consents WHERE user_id = ? GROUP BY scope
-     ) latest ON latest.scope = c.scope AND latest.mx = c.created_at
-     WHERE c.user_id = ?`,
-    userId,
+    LATEST_CONSENTS,
     userId
   );
   const out: Record<string, boolean> = {};

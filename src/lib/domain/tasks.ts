@@ -9,6 +9,14 @@ import { all, one, run, tx, newId, nowIso, parseJson } from "@/lib/db/query";
 import { readConstraints } from "./path-recall";
 import { ADAPT_THRESHOLDS, mondayOf, toLocalDate } from "./pacing";
 
+/**
+ * 单个任务的工时上限
+ *
+ * 模块级常量：周计划要用它算总块数，updateTaskStatus 反推单元状态时
+ * 也要用同一个值判断「块是否都拆完了」。两处必须一致。
+ */
+const MAX_TASK_HOURS = 4;
+
 export interface TaskRow {
   id: string;
   unitId: string | null;
@@ -173,7 +181,7 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
       };
     }
 
-    // 取当前激活路径里最靠前的未完成单元
+    // 取当前激活路径里还有未拆块的单元，按阶段与单元序号排
     const units = all<{
       id: string;
       title: string;
@@ -183,19 +191,30 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
       phase_seq: number;
       unit_seq: number;
       resources: string | null;
+      /** 该单元已经拆出过多少块（不含已放弃的） */
+      chunks_made: number;
     }>(
       `SELECT u.id, u.title, u.objective, u.est_hours, u.skill_id,
-              p.seq AS phase_seq, u.seq AS unit_seq, u.resources
+              p.seq AS phase_seq, u.seq AS unit_seq, u.resources,
+              (SELECT COUNT(*) FROM tasks t
+                WHERE t.unit_id = u.id AND t.status != 'dropped') AS chunks_made
        FROM learning_units u
        JOIN path_phases p ON p.id = u.phase_id
        JOIN career_paths c ON c.id = p.path_id
-       WHERE c.user_id = ? AND c.is_active = 1 AND u.status = 'pending'
-         AND NOT EXISTS (
-           SELECT 1 FROM tasks t
-           WHERE t.unit_id = u.id AND t.status IN ('todo','doing','done')
-         )
+       WHERE c.user_id = ? AND c.is_active = 1
+         AND u.status NOT IN ('done', 'skipped')
+         -- 只排还有未拆块的单元。
+         -- 原来的条件是 u.status = 'pending' 且「没有任何 todo/doing/done 任务」，
+         -- 两条都会把「已经排过一部分」的单元永久排除——
+         -- 实测第 1 周提示「需求拆解剩 6 块留到下周」，第 2 周却完全不再出现它，
+         -- 13 块承诺的工作凭空消失，每个单元永远停在 1/7，路径无法走完。
+         AND (SELECT COUNT(*) FROM tasks t2
+               WHERE t2.unit_id = u.id AND t2.status != 'dropped')
+             < MAX(1, CAST((u.est_hours + ? - 1) / ? AS INTEGER))
        ORDER BY p.seq, u.seq`,
-      userId
+      userId,
+      MAX_TASK_HOURS,
+      MAX_TASK_HOURS
     );
 
     if (units.length === 0) {
@@ -218,7 +237,6 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
     const skipped: WeekPlanResult["skippedForCapacity"] = [];
     const deferred: WeekPlanResult["deferredByPacing"] = [];
     const ts = nowIso();
-    const MAX_TASK_HOURS = 4;
     // 同一个学习单元一周最多排 2 块。
     // 否则一个工时高的单元会把整周占满（实测出现过一周三个任务
     // 全是同一技能的 1/7、2/7、3/7），一旦卡在这一项，整周就停摆。
@@ -254,6 +272,9 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
         u.resources,
         []
       ),
+      // 之前几周已经拆出去多少块。块号要从这里往后接，
+      // 否则第 2 周会又生成一个「1/7」，用户看到两个同名任务
+      alreadyMade: u.chunks_made,
       scheduled: 0,
     }));
 
@@ -264,7 +285,8 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
       // 比不排更糟」的前提直接矛盾，所以宁可这周少排一块。
       if (remaining < p.perChunk) return false;
 
-      const idx = p.scheduled;
+      // 块号接着历史往后排：本周第 0 块若历史已排过 2 块，则它是第 3 块
+      const idx = p.alreadyMade + p.scheduled;
       const due = new Date(weekStart);
       due.setDate(due.getDate() + Math.min(6, dayOffset));
       dayOffset += 2;
@@ -329,7 +351,11 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
     }
     for (const p of plans) {
       if (p.scheduled === 0) continue;
-      const cap = Math.min(p.chunkCount, MAX_CHUNKS_PER_UNIT_PER_WEEK);
+      // 本周上限，同时不能超过该单元总共还剩的块数
+      const cap = Math.min(
+        MAX_CHUNKS_PER_UNIT_PER_WEEK,
+        p.chunkCount - p.alreadyMade
+      );
       while (p.scheduled < cap && scheduleChunk(p)) {
         // scheduleChunk 内部会自增 scheduled 并扣减 remaining
       }
@@ -339,11 +365,10 @@ export function generateWeekPlan(userId: string): WeekPlanResult {
     for (const p of plans) {
       if (p.scheduled > 0) {
         run(`UPDATE learning_units SET status = 'active' WHERE id = ?`, p.unit.id);
-        if (p.chunkCount > p.scheduled) {
-          deferred.push({
-            title: p.label,
-            remainingChunks: p.chunkCount - p.scheduled,
-          });
+        // 剩余块数要扣掉历史已拆的，否则第 2 周仍会报「剩 6 块」
+        const stillLeft = p.chunkCount - p.alreadyMade - p.scheduled;
+        if (stillLeft > 0) {
+          deferred.push({ title: p.label, remainingChunks: stillLeft });
         }
       } else {
         // 一块都没排上：工时不够，不是节奏限制
@@ -408,25 +433,66 @@ export function updateTaskStatus(
       userId
     );
 
-    // 单元下所有任务都完成时，单元也标完成
-    if (status === "done" && task.unit_id) {
-      const pending = one<{ c: number }>(
-        `SELECT COUNT(*) AS c FROM tasks
-         WHERE unit_id = ? AND status NOT IN ('done','dropped')`,
-        task.unit_id
-      )?.c ?? 0;
+    /**
+     * 每次状态变更都从任务反推单元状态
+     *
+     * 原来只处理「全完成 → 标 done」这一个方向，导致两个问题：
+     *   1. 用户把已完成的任务改回待办，单元仍显示 done——
+     *      路径页显示已完成，任务看板却有未完成任务，自相矛盾
+     *   2. 单元一旦是 done 就再也不会被周计划选中，
+     *      剩下的工作永久无法排期
+     * 现在按当前任务集合重算，双向都对。
+     */
+    if (!task.unit_id) return { unitCompleted: false, unitTitle: null };
 
-      if (pending === 0) {
-        run(
-          `UPDATE learning_units SET status = 'done' WHERE id = ?`,
+    const agg = one<{ total: number; open: number; done: number }>(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN status IN ('todo','doing','overdue') THEN 1 ELSE 0 END) AS open,
+              SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) AS done
+       FROM tasks WHERE unit_id = ?`,
+      task.unit_id
+    );
+
+    const total = agg?.total ?? 0;
+    const open = agg?.open ?? 0;
+    const doneCount = agg?.done ?? 0;
+
+    const chunksNeeded = Math.max(
+      1,
+      Math.ceil(
+        (one<{ h: number }>(
+          `SELECT est_hours AS h FROM learning_units WHERE id = ?`,
           task.unit_id
-        );
-        const u = one<{ title: string }>(
-          `SELECT title FROM learning_units WHERE id = ?`,
-          task.unit_id
-        );
-        return { unitCompleted: true, unitTitle: u?.title ?? null };
-      }
+        )?.h ?? 0) / MAX_TASK_HOURS
+      )
+    );
+
+    let unitStatus: string;
+    if (total === 0) {
+      unitStatus = "pending";
+    } else if (open > 0) {
+      unitStatus = "active";
+    } else if (doneCount >= chunksNeeded) {
+      // 全部块都拆过且都完成了才算真的完成
+      unitStatus = "done";
+    } else {
+      // 没有进行中的任务，但还有块没拆出来（或被放弃了）——
+      // 保持 active 让它继续参与后续周计划，而不是当成已完成
+      unitStatus = doneCount > 0 ? "active" : "pending";
+    }
+
+    run(
+      `UPDATE learning_units SET status = ? WHERE id = ?`,
+      unitStatus,
+      task.unit_id
+    );
+
+    if (unitStatus === "done" && status === "done") {
+      const u = one<{ title: string }>(
+        `SELECT title FROM learning_units WHERE id = ?`,
+        task.unit_id
+      );
+      return { unitCompleted: true, unitTitle: u?.title ?? null };
     }
 
     return { unitCompleted: false, unitTitle: null };

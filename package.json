@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node mini-programs/sync-shared.js --check && tsx --test \"tests/*.test.ts\"",
+    "test": "node mini-programs/sync-shared.js --check && node scripts/run-tests.mjs",
     "test:e2e": "tsx scripts/e2e-check.ts",
     "mcp": "tsx scripts/mcp-stdio.ts",
     "kb:export": "tsx scripts/kb-export.ts",

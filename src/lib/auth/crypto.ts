@@ -49,15 +49,38 @@ export async function verifyPassword(
   }
 }
 
+/** 开发期缺省值。同时是 .env.example 里的占位值，生产环境必须换掉 */
+const DEV_SECRET = "dev-only-insecure-secret-change-me";
+
+/** 太短的密钥等于没有：HMAC-SHA256 的密钥至少要有 32 字节的熵才有意义 */
+const MIN_SECRET_LENGTH = 24;
+
 function sessionSecret(): string {
   const s = process.env.SESSION_SECRET;
+  const isProd = process.env.NODE_ENV === "production";
+
   if (!s) {
-    // 开发期缺省值：给出可用密钥但打警告，避免本地调试被卡住
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("生产环境必须设置 SESSION_SECRET");
-    }
-    return "dev-only-insecure-secret-change-me";
+    if (isProd) throw new Error("生产环境必须设置 SESSION_SECRET");
+    return DEV_SECRET;
   }
+
+  if (isProd) {
+    // 光检查「有没有设」不够。.env.example 里带的就是 DEV_SECRET，
+    // 用户复制成 .env.local 后直接部署，这个值是「已设置」的，
+    // 旧的判断会放行——而任何读过仓库的人都能伪造会话。
+    if (s === DEV_SECRET) {
+      throw new Error(
+        "SESSION_SECRET 仍是 .env.example 里的示例值，生产环境拒绝启动。" +
+          '请生成随机值：node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"'
+      );
+    }
+    if (s.trim().length < MIN_SECRET_LENGTH) {
+      throw new Error(
+        `SESSION_SECRET 至少需要 ${MIN_SECRET_LENGTH} 位，当前配置过短，等同于没有签名保护。`
+      );
+    }
+  }
+
   return s;
 }
 

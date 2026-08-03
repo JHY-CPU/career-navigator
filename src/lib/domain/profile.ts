@@ -7,6 +7,10 @@
  */
 import { all, one } from "@/lib/db/query";
 import {
+  LATEST_DIMENSION_SCORES,
+  LATEST_SKILL_SCORES,
+} from "@/lib/db/latest";
+import {
   DIMENSION_KEYS,
   emptyRadar,
   normalizeRadar,
@@ -27,16 +31,7 @@ export function currentRadarDetailed(userId: string): {
   assessed: DimensionKey[];
 } {
   const rows = all<{ dimension: string; score: number }>(
-    `SELECT sa.dimension, sa.score
-     FROM skill_assessments sa
-     INNER JOIN (
-       SELECT dimension, MAX(created_at) AS mx
-       FROM skill_assessments
-       WHERE user_id = ? AND dimension NOT LIKE 'skill:%'
-       GROUP BY dimension
-     ) latest ON latest.dimension = sa.dimension AND latest.mx = sa.created_at
-     WHERE sa.user_id = ? AND sa.dimension NOT LIKE 'skill:%'`,
-    userId,
+    LATEST_DIMENSION_SCORES,
     userId
   );
   const map: Record<string, number> = {};
@@ -57,16 +52,7 @@ export function currentRadar(userId: string): Radar {
 /** 取用户技能级最新自评，键为 skill_id */
 export function currentSkills(userId: string): Record<string, number> {
   const rows = all<{ dimension: string; score: number }>(
-    `SELECT sa.dimension, sa.score
-     FROM skill_assessments sa
-     INNER JOIN (
-       SELECT dimension, MAX(created_at) AS mx
-       FROM skill_assessments
-       WHERE user_id = ? AND dimension LIKE 'skill:%'
-       GROUP BY dimension
-     ) latest ON latest.dimension = sa.dimension AND latest.mx = sa.created_at
-     WHERE sa.user_id = ? AND sa.dimension LIKE 'skill:%'`,
-    userId,
+    LATEST_SKILL_SCORES,
     userId
   );
   const out: Record<string, number> = {};
