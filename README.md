@@ -53,8 +53,10 @@ cp .env.example .env.local
 | `npm run lint` | 代码检查 |
 | `npm run mcp` | 启动 MCP stdio 服务器（供 Claude Desktop / Cursor 接入） |
 | `npm run kb:export` | 导出知识库文档到 `kb-export/`，可直接上传到百宝箱 |
-| `npm run kb:eval` | 知识库检索评估，生成 `kb-export/eval-report.md` |
-| `npx tsx scripts/e2e-check.ts` | 端到端验收，73 项断言（需先启动 dev） |
+| `npm run kb:eval` | 知识库检索评估（BM25 + 向量），生成 `kb-export/eval-report.md` |
+| `npm test` | 单元测试，150 个用例（含小程序共用逻辑同步检查） |
+| `npm run test:e2e` | 端到端验收，77 项断言（需先启动 dev） |
+| `npm run mini:sync` | 把 `mini-programs/shared/` 同步进两个小程序工程 |
 
 ## 自检端点
 
@@ -80,6 +82,15 @@ curl -X POST http://localhost:3000/api/demo/reset
 **MCP**：详见 [docs/mcp-integration.md](docs/mcp-integration.md)。
 6 个职业域工具，stdio 与 Streamable HTTP 两种传输共用一套定义。
 
+端点鉴权用共享密钥。本机演示可不配（开发环境自动放行），
+**部署到公网前必须配置** —— 这个端点能读画像、能写任务：
+
+```
+MCP_SHARED_SECRET=至少 16 位的随机值
+```
+
+生产环境未配置时端点会直接停止服务，防止忘配就上线。
+
 **百宝箱智能体**：配置以下环境变量后，对话会转发给平台智能体，
 形成「平台智能体当大脑、本系统当身体」的架构。不配则直连大模型，
 功能一致；平台不可用时自动降级。
@@ -94,8 +105,10 @@ TBOX_AGENT_ID=智能体 ID
 5 方法论 + 1 资源），上传步骤见 `kb-export/README.md`。
 `npm run kb:eval` 用 20 题验证切分粒度与内容覆盖。
 
-**多端**：`mini-programs/` 下有支付宝与微信两个最小可运行工程，
-原生首页 + webview 承载核心页，运行方式见该目录 README。
+**多端**：`mini-programs/` 下有支付宝与微信两个可运行工程。
+首页、能力雷达图（canvas 手绘）、今日任务与打卡是原生页，
+职业路径、场景训练、AI 伙伴等复杂交互页走 webview。
+判断标准是「高频 + 交互简单」做原生，运行方式见该目录 README。
 
 ## 几个设计决定
 
@@ -113,6 +126,14 @@ TBOX_AGENT_ID=智能体 ID
 
 **防过度依赖是刻意的。** 涉及职业选择的问题，AI 先反问帮你想清楚决策条件，
 而不是替你决定。一个让人越来越离不开它的职业工具，对成长是有害的。
+
+**同一个量只有一处定义。** 阶段时长、难度自适应阈值、周起始日这些都曾经
+在两个地方各写一套，结果是「跳过一个学习单元把 12 个月的阶段压成 3 个月」、
+「复盘说下周降载 30% 而实际排出来没降」。现在它们分别只存在于
+`phaseMonths()`、`pacing.ts`、`toLocalDate()` 里，单元测试固化了口径。
+
+**降级不等于胡说。** 兜底内容不引用它不可能知道的数字，场景对手会读用户
+这轮实际说了什么、只追问真正缺失的点。做不到有洞察，但至少不说错话。
 
 ## 技术栈
 
