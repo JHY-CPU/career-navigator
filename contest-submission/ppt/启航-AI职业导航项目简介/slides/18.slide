@@ -1,0 +1,64 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>18 ｜ 落地价值</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>三个场景，三种付费方</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 280, flexDirection: 'row', gap: 32 }}>
+
+            <Box style={{ width: 476, flexDirection: 'column' }}>
+                <Box style={{ width: 476, height: 3, background: '#2dd4bf', borderRadius: 2 }} />
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 12 }}>付费方 01 · 高校</Text>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3, marginTop: 6 }}>就业中心</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5, marginTop: 12 }}>要的是一届学生的差距分布图，而不是一个一个排队咨询。</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 10 }}>单机 Node + 一个 SQLite 文件，不用先建数据中台；得到的是可汇总的能力分布，不是聊天记录。</Text>
+            </Box>
+
+            <Box style={{ width: 310, flexDirection: 'column' }}>
+                <Box style={{ width: 310, height: 3, background: '#2a3b5c', borderRadius: 2 }} />
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 12 }}>付费方 02 · 培训机构</Text>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3, marginTop: 6 }}>服务外包人才培训</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5, marginTop: 12 }}>远程协作与跨岗位沟通，正是外包交付的高频失败点。</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 10 }}>训练评分可作培训效果凭证。</Text>
+            </Box>
+
+            <Box style={{ width: 310, flexDirection: 'column' }}>
+                <Box style={{ width: 310, height: 3, background: '#2a3b5c', borderRadius: 2 }} />
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 12 }}>付费方 03 · 企业</Text>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3, marginTop: 6 }}>企业内训</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5, marginTop: 12 }}>要能力证据，就得让学员交产出物，而不是填问卷。</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 10 }}>全本地部署，数据不出内网。</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 176, background: '#121a2b', borderRadius: 8, padding: 16, flexDirection: 'column', marginTop: 24 }}>
+
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>成本结构：无 GPU、无外部数据库 —— 一台 2C4G 云主机就能支撑小规模试用。</Text>
+
+            <Box style={{ width: 1128, flexDirection: 'row', gap: 32, marginTop: 14 }}>
+                <Box style={{ width: 530, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>传统测评平台</Text>
+                    <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.6, marginTop: 4 }}>外部数据库 + GPU 推理 + 独立运维，落地前要先过一次 IT 采购与安全评审。</Text>
+                </Box>
+                <Box style={{ width: 1, height: 68, background: '#22304a' }} />
+                <Box style={{ width: 533, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>本系统</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.6, marginTop: 4 }}>一个 npm 命令起服务，一个 SQLite 文件可整包拷走；个体这一层不收费也能用。</Text>
+                </Box>
+            </Box>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>18 / 19</Text>
+    </Box>
+
+</Slide>

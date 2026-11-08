@@ -1,0 +1,82 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>14 ｜ 技术方案</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>一个仓库、一个命令、一个数据库文件</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'row', gap: 40, marginTop: 24 }}>
+
+        <Box style={{ width: 640, flexDirection: 'column' }}>
+
+            <Box style={{ width: 640, height: 76, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>页面层 · 14 个页面</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 2 }}>Next.js 16 App Router，RSC 与客户端组件混排</Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.4, textAlign: 'center', width: 640 }}>↓</Text>
+
+            <Box style={{ width: 640, height: 76, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>接口层 · Route Handler</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 2 }}>zod 校验所有外部输入，错误统一信封 ok:false / code / error</Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.4, textAlign: 'center', width: 640 }}>↓</Text>
+
+            <Box style={{ width: 640, height: 76, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>领域层 · 图谱 / 路径 / 评分 / 伦理</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 2 }}>全部纯函数，不依赖网络，能被单测直接钉住</Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.4, textAlign: 'center', width: 640 }}>↓</Text>
+
+            <Box style={{ width: 640, height: 76, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>数据层 · node:sqlite，29 张表</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 2 }}>Node 22 内置模块，WAL + 外键 + 幂等建表，单文件可拷走</Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.4, textAlign: 'center', width: 640 }}>↓</Text>
+
+            <Box style={{ width: 640, height: 76, background: '#101828', borderRadius: 8, padding: 12, flexDirection: 'column', border: '1px dashed #2a3b5c' }}>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>外部 · 大模型与平台</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 2 }}>通义千问 / 百宝箱智能体 / 第三方课程与岗位资源，均可不依赖运行</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 480, flexDirection: 'column' }}>
+
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>为什么不用 ORM</Text>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>better-sqlite3 要 node-gyp 本地编译，Windows 上装不上，评委的笔记本大概率也装不上；代价是我们手写 SQL。</Text>
+
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 16 }}>图形无障碍三层</Text>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>ECharts 6：aria-label / 可导航数据表 / 展开按钮，图表之外还有一条可读路径。</Text>
+
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 16 }}>安全不是配置项</Text>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>6 项生产响应头、scrypt 口令、HMAC 会话、启动时校验密钥强度，弱密钥直接拒启。</Text>
+
+            <Box style={{ width: 480, height: 1, background: '#22304a', marginTop: 18 }} />
+
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 14 }}>
+                <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.2 }}>29</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, paddingBottom: 6 }}>张表分四组职责</Text>
+            </Box>
+
+            <Box style={{ width: 480, height: 16, flexDirection: 'row', marginTop: 10 }}>
+                <Box style={{ width: 248, height: 16, background: '#2dd4bf', borderRadius: 4 }} />
+                <Box style={{ width: 2, height: 16 }} />
+                <Box style={{ width: 165, height: 16, background: '#2dd4bf', opacity: 0.6, borderRadius: 4 }} />
+                <Box style={{ width: 2, height: 16 }} />
+                <Box style={{ width: 48, height: 16, background: '#2dd4bf', opacity: 0.35, borderRadius: 4 }} />
+                <Box style={{ width: 2, height: 16 }} />
+                <Box style={{ width: 13, height: 16, background: '#2dd4bf', opacity: 0.2, borderRadius: 4 }} />
+            </Box>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>core 15 · graph 10 · evidence 3 · schema_version 1</Text>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>14 / 19</Text>
+    </Box>
+
+</Slide>

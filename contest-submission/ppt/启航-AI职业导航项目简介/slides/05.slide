@@ -1,0 +1,122 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>05 ｜ 感知</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>一张画像怎么被建起来</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'row', gap: 32, marginTop: 24 }}>
+
+        <Box style={{ width: 440, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>六步引导，一次填完不是终点</Text>
+            <Box style={{ width: 440, flexDirection: 'column', marginTop: 12 }}>
+
+                <Box style={{ width: 440, height: 62, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 24, fontSize: 14, color: '#2dd4bf' }}>01</Text>
+                    <Text style={{ width: 116, fontSize: 18, color: '#e8edf5' }}>基础信息</Text>
+                    <Text style={{ width: 260, fontSize: 14, color: '#8d9bb0' }}>年级 · 专业 · 城市 · 每周可投入</Text>
+                </Box>
+                <Box style={{ width: 440, height: 1, background: '#22304a' }} />
+
+                <Box style={{ width: 440, height: 62, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 24, fontSize: 14, color: '#2dd4bf' }}>02</Text>
+                    <Text style={{ width: 116, fontSize: 18, color: '#e8edf5' }}>教育</Text>
+                    <Text style={{ width: 260, fontSize: 14, color: '#8d9bb0' }}>学历 · 学校层次 · 主修方向</Text>
+                </Box>
+                <Box style={{ width: 440, height: 1, background: '#22304a' }} />
+
+                <Box style={{ width: 440, height: 62, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 24, fontSize: 14, color: '#2dd4bf' }}>03</Text>
+                    <Text style={{ width: 116, fontSize: 18, color: '#e8edf5' }}>经历</Text>
+                    <Text style={{ width: 260, fontSize: 14, color: '#8d9bb0' }}>实习 / 项目 / 社团，按 STAR 简述</Text>
+                </Box>
+                <Box style={{ width: 440, height: 1, background: '#22304a' }} />
+
+                <Box style={{ width: 440, height: 62, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 24, fontSize: 14, color: '#2dd4bf' }}>04</Text>
+                    <Text style={{ width: 116, fontSize: 18, color: '#e8edf5' }}>兴趣</Text>
+                    <Text style={{ width: 260, fontSize: 14, color: '#8d9bb0' }}>12 题霍兰德简版，不做人格测评</Text>
+                </Box>
+                <Box style={{ width: 440, height: 1, background: '#22304a' }} />
+
+                <Box style={{ width: 440, height: 62, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 24, fontSize: 14, color: '#2dd4bf' }}>05</Text>
+                    <Text style={{ width: 116, fontSize: 18, color: '#e8edf5' }}>技能自评</Text>
+                    <Text style={{ width: 260, fontSize: 14, color: '#8d9bb0' }}>30 项技能，1–5 分，须附证据</Text>
+                </Box>
+                <Box style={{ width: 440, height: 1, background: '#22304a' }} />
+
+                <Box style={{ width: 440, height: 62, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 24, fontSize: 14, color: '#2dd4bf' }}>06</Text>
+                    <Text style={{ width: 116, fontSize: 18, color: '#e8edf5' }}>目标与约束</Text>
+                    <Text style={{ width: 260, fontSize: 14, color: '#8d9bb0' }}>目标岗位 · 城市 · 时间与家庭约束</Text>
+                </Box>
+                <Box style={{ width: 440, height: 1, background: '#22304a' }} />
+
+            </Box>
+        </Box>
+
+        <Box style={{ width: 688, flexDirection: 'column' }}>
+
+            <Box style={{ width: 688, height: 320, flexDirection: 'row', gap: 32 }}>
+                <svg width={320} height={320} viewBox='0 0 300 300'>
+                    <g fill='none' stroke='#22304a' strokeWidth='1'>
+                        <polygon points='150,120.5 170.9,129.1 179.5,150 170.9,170.9 150,179.5 129.1,170.9 120.5,150 129.1,129.1' />
+                        <polygon points='150,91 191.7,108.3 209,150 191.7,191.7 150,209 108.3,191.7 91,150 108.3,108.3' />
+                        <polygon points='150,61.5 212.6,87.4 238.5,150 212.6,212.6 150,238.5 87.4,212.6 61.5,150 87.4,87.4' />
+                        <polygon points='150,32 233.4,66.6 268,150 233.4,233.4 150,268 66.6,233.4 32,150 66.6,66.6' />
+                    </g>
+                    <g stroke='#22304a' strokeWidth='1'>
+                        <line x1='150' y1='150' x2='150' y2='32' />
+                        <line x1='150' y1='150' x2='233.4' y2='66.6' />
+                        <line x1='150' y1='150' x2='268' y2='150' />
+                        <line x1='150' y1='150' x2='233.4' y2='233.4' />
+                        <line x1='150' y1='150' x2='150' y2='268' />
+                        <line x1='150' y1='150' x2='66.6' y2='233.4' />
+                    </g>
+                    <g stroke='#a78bfa' strokeWidth='1' opacity='0.55'>
+                        <line x1='150' y1='150' x2='32' y2='150' />
+                        <line x1='150' y1='150' x2='66.6' y2='66.6' />
+                    </g>
+                    <polygon points='150,76.8 195.9,104.1 235,150 190,190 150,227.9 108.3,191.7 100.4,150 111.6,111.6' fill='#2dd4bf' fillOpacity='0.14' stroke='#2dd4bf' strokeWidth='1.5' />
+                    <polygon points='150,53.2 212.6,87.4 251.5,150 208.4,208.4 150,246.8 89.9,210.1 72.1,150 96.6,96.6' fill='none' stroke='#8d9bb0' strokeWidth='1' strokeDasharray='4 4' />
+                    <g fill='#2dd4bf'>
+                        <circle cx='150' cy='76.8' r='2.5' />
+                        <circle cx='235' cy='150' r='2.5' />
+                        <circle cx='150' cy='227.9' r='2.5' />
+                    </g>
+                    <circle cx='100.4' cy='150' r='3' fill='#a78bfa' />
+                    <circle cx='111.6' cy='111.6' r='3' fill='#a78bfa' />
+                </svg>
+
+                <Box style={{ width: 336, flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
+                        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.2 }}>52</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, paddingBottom: 6 }}>当前能力（实线）</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
+                        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#8d9bb0', lineHeight: 1.2 }}>70</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, paddingBottom: 6 }}>目标岗位基准（虚线）</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.6 }}>八维顺时针：专业技能 · 工具应用 · 沟通协作 · 项目管理 · 学习能力 · 行业认知 · AI 协作力 · 不可替代性</Text>
+                    <Text style={{ fontSize: 14, color: '#a78bfa', lineHeight: 1.6 }}>后两维（紫）为传统能力模型没有的维度</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 688, flexDirection: 'column', gap: 8, marginTop: 16 }}>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>简历原文脱敏后交给模型解析，但每个字段由用户逐条确认，不自动覆盖。</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>每条评分都带依据；画像完整度按「对建议质量的影响」加权，不平均分配。</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>训练得分与打卡结果回写雷达，并留快照，用来做今昔对比。</Text>
+            </Box>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>05 / 19</Text>
+    </Box>
+
+</Slide>

@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>03 ｜ 应答地图</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>赛题五个难题，逐条作答</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5 }}>这五条不是功能清单，是五处必须靠机制回答、不能靠口号的地方；后 14 页都归属这五条。</Text>
+
+        <Box style={{ width: 1160, flexDirection: 'column', marginTop: 16 }}>
+            <Box style={{ width: 1160, height: 86, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Text style={{ width: 40, fontSize: 22, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.3 }}>01</Text>
+                <Text style={{ width: 280, fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>动态画像</Text>
+                <Box style={{ width: 792, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>打卡、训练评分、复盘持续回写</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>画像不是一次问卷的结果，是被行为不断修正的滚动值</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+            <Box style={{ width: 1160, height: 86, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Text style={{ width: 40, fontSize: 22, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.3 }}>02</Text>
+                <Text style={{ width: 280, fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>路径空泛</Text>
+                <Box style={{ width: 792, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>图谱定结构，工时折算成阶段时长</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>3–5 年拆到「这周几个学习单元」，跳过单元会自动重算</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+            <Box style={{ width: 1160, height: 86, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Text style={{ width: 40, fontSize: 22, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.3 }}>03</Text>
+                <Text style={{ width: 280, fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>信任陪伴</Text>
+                <Box style={{ width: 792, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>三种人格 + 可查可改可删的长期记忆</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>记忆是用户的资产，不是系统的黑箱；先接情绪再谈方法</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+            <Box style={{ width: 1160, height: 86, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Text style={{ width: 40, fontSize: 22, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.3 }}>04</Text>
+                <Text style={{ width: 280, fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>跨平台合规</Text>
+                <Box style={{ width: 792, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>四类授权硬拦截、字段白名单、全量审计</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>未授权一律 403；外呼只带技能关键词与城市，不带身份信息</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+            <Box style={{ width: 1160, height: 86, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Text style={{ width: 40, fontSize: 22, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.3 }}>05</Text>
+                <Text style={{ width: 280, fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>平台适配</Text>
+                <Box style={{ width: 792, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>平台当大脑，本系统当身体</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>不做功能重做，用 MCP 让智能体调用真实数据（6 工具，5 读 1 写）</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>03 / 19</Text>
+    </Box>
+
+</Slide>

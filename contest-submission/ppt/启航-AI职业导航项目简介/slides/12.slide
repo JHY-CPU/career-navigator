@@ -1,0 +1,82 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>12 ｜ 差异化创新 一</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>伦理做成可运行、可复现、可 curl 的检查</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 146, flexDirection: 'row', alignItems: 'center' }}>
+
+            <Box style={{ width: 254, height: 146, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>STEP 1</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>翻转敏感属性</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>性别 / 年龄区间 / 院校层次 / 户籍，4 类 11 种取值</Text>
+            </Box>
+            <Text style={{ width: 48, fontSize: 18, color: '#6b7a90', textAlign: 'center', lineHeight: 1.5 }}>→</Text>
+
+            <Box style={{ width: 254, height: 146, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>STEP 2</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>真的改库、真的重跑</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>不是拿一份旧结果做演示，是当场写进数据库再算一次</Text>
+            </Box>
+            <Text style={{ width: 48, fontSize: 18, color: '#6b7a90', textAlign: 'center', lineHeight: 1.5 }}>→</Text>
+
+            <Box style={{ width: 254, height: 146, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>STEP 3</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>三条链路逐项比对</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>岗位匹配度 / 技能差距排序 / 路径召回，任一不同即失败</Text>
+            </Box>
+            <Text style={{ width: 48, fontSize: 18, color: '#6b7a90', textAlign: 'center', lineHeight: 1.5 }}>→</Text>
+
+            <Box style={{ width: 254, height: 146, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>STEP 4</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>throw 并自动回滚</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>不改回原值就不放行，自检失败会真的把这次运行判红</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 210, flexDirection: 'row', gap: 40, marginTop: 24 }}>
+
+            <Box style={{ width: 440, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>跑完之后，三条链路的输出差异</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 14, marginTop: 6 }}>
+                    <Text style={{ fontSize: 88, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.1 }}>0</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, paddingBottom: 14 }}>处差异（11 种取值全部一致）</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>把性别换成任意一档，三项输出一个字都不变。</Text>
+            </Box>
+
+            <Box style={{ width: 680, flexDirection: 'column', gap: 10 }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>数据库层面就没有 gender / hukou 列</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>单测用 PRAGMA table_info 固化，谁加回来谁的测试就红。</Text>
+                </Box>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>不点界面也能验：直接打端点</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>GET /api/health 与 /api/ethics 返回的就是自检结果本身。</Text>
+                </Box>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>配套：403 拦截、PII 脱敏、字段白名单、全量审计</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>导出与彻底删除都可回查。</Text>
+                </Box>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 76, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column', marginTop: 24 }}>
+            <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>数据来源也主动交底</Text>
+            <Text style={{ fontSize: 14, color: '#c3cfdd', lineHeight: 1.5, marginTop: 4 }}>岗位需求、薪资、技能供需为参考公开报告自建的模拟数据，不代表真实市场统计；资源与岗位逐条带 source 与 isSimulated 标注，不等评委来问。</Text>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>12 / 19</Text>
+    </Box>
+
+</Slide>

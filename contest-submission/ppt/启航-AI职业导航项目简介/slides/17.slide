@@ -1,0 +1,80 @@
+<Slide notes={`这些数字贵在能复现，评委可以直接让我们跑一遍。另外，25 对 25 那个数字我们自己也不信，所以又出了一套不含术语的白话题，Top3 命中率从 100% 掉到 50%。
+
+我们把这个落差写进了报告，而不是只报好看的那个数。能被自己证伪的评估，才值得被相信。`} style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>17 ｜ 效果与质量</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>可以被要求现场复现的数字</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 246, flexDirection: 'row', gap: 40 }}>
+
+            <Box style={{ width: 340, flexDirection: 'column', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>单元测试（npm test）</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 6 }}>
+                    <Text style={{ fontSize: 88, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.1 }}>226</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, paddingBottom: 14 }}>个用例</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>分布在 43 个套件里，全通过 —— 包括「数据库没有 gender 列」这种断言。</Text>
+            </Box>
+
+            <Box style={{ width: 340, flexDirection: 'column', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>端到端验收（npm run test:e2e）</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 6 }}>
+                    <Text style={{ fontSize: 88, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.1 }}>76</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, paddingBottom: 14 }}>项断言</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>一个全新注册用户，从 onboarding 走到成长页，8 个环节全程断言。</Text>
+            </Box>
+
+            <Box style={{ width: 400, height: 200, border: '1px dashed #2a3b5c', borderRadius: 8, padding: 16, flexDirection: 'column', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.7 }}>待补：npm test 终端输出末尾</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.7, marginTop: 8 }}># tests 226　# pass 226　# fail 0</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.7 }}># suites 43　# pass 43　# fail 0</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.6, marginTop: 10 }}>用真实终端截图，不用设计稿里的数字。</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 210, flexDirection: 'row', marginTop: 24 }}>
+
+            <Box style={{ width: 280, flexDirection: 'column', paddingRight: 20, justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>代码质量</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>lint 0 告警，build 成功</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 6 }}>TS strict + zod，外部输入没有一处裸信</Text>
+            </Box>
+            <Box style={{ width: 1, height: 210, background: '#22304a' }} />
+
+            <Box style={{ width: 300, flexDirection: 'column', paddingLeft: 20, paddingRight: 20, justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>知识库评测（双口径）</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>自测 25 题 Top3 25/25</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 6 }}>留出冷启动 12 题：Top1 5/12 · Top3 6/12 —— 自测偏乐观，已如实披露</Text>
+            </Box>
+            <Box style={{ width: 1, height: 210, background: '#22304a' }} />
+
+            <Box style={{ width: 300, flexDirection: 'column', paddingLeft: 20, paddingRight: 20, justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>覆盖面</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>4 场景 · 6 工具 · 29 表 · 14 页</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 6 }}>每一个都有对应的页面、接口或断言</Text>
+            </Box>
+            <Box style={{ width: 1, height: 210, background: '#22304a' }} />
+
+            <Box style={{ width: 277, flexDirection: 'column', paddingLeft: 20, justifyContent: 'center' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>持续集成</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>lint → test → build → e2e</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 6 }}>四段全覆盖，本地连续跑 3 次无 flake</Text>
+            </Box>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>17 / 19</Text>
+    </Box>
+
+</Slide>

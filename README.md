@@ -34,40 +34,40 @@ cp .env.example .env.local
 
 界面上每个模块都标了它属于哪个环节。
 
-| 环节 | 页面 | 核心实现 |
-| --- | --- | --- |
-| 感知 | 职业画像 / onboarding | 6 步向导、简历解析、8 维雷达图、四类独立授权闸门 |
-| 认知 | 趋势洞察 | 岗位需求趋势、技能供需缺口、AI 风险×不可替代性散点图、技能半衰期衰减 |
-| 决策 | 职业路径 | 两段式生成（图谱定结构、模型只写文字）、局部重规划、版本历史 |
-| 生成 | 场景训练 | 4 个场景、大模型扮演对手、四维评分、逐句反馈与改写示例 |
-| 执行 | 任务看板 / 资源对接 | 周计划不超载、难度自适应、打卡、课程与岗位匹配 |
-| 反馈 | 成长轨迹 / AI 伙伴 | 雷达图今昔叠加、周复盘、三种人格、长期记忆可查可改可删 |
-| 全流程 | 隐私与伦理 | 偏见自检、审计日志、数据导出与彻底删除 |
+| 环节  | 页面                | 核心实现                                 |
+| --- | ----------------- | ------------------------------------ |
+| 感知  | 职业画像 / onboarding | 6 步向导、简历解析、8 维雷达图、四类独立授权闸门           |
+| 认知  | 趋势洞察              | 岗位需求趋势、技能供需缺口、AI 风险×不可替代性散点图、技能半衰期衰减 |
+| 决策  | 职业路径              | 两段式生成（图谱定结构、模型只写文字）、局部重规划、版本历史       |
+| 生成  | 场景训练              | 4 个场景、大模型扮演对手、四维评分、逐句反馈与改写示例         |
+| 执行  | 任务看板 / 资源对接       | 周计划不超载、难度自适应、打卡、课程与岗位匹配              |
+| 反馈  | 成长轨迹 / AI 伙伴      | 雷达图今昔叠加、周复盘、三种人格、长期记忆可查可改可删          |
+| 全流程 | 隐私与伦理             | 偏见自检、审计日志、数据导出与彻底删除                  |
 
 ## 命令
 
-| 命令 | 用途 |
-| --- | --- |
-| `npm run dev` | 启动开发服务器 |
-| `npm run build` | 生产构建 |
-| `npm run lint` | 代码检查 |
-| `npm run mcp` | 启动 MCP stdio 服务器（供 Claude Desktop / Cursor 接入） |
-| `npm run kb:export` | 导出知识库文档到 `kb-export/`，可直接上传到百宝箱 |
-| `npm run kb:eval` | 知识库检索评估（BM25 + 向量），生成 `kb-export/eval-report.md` |
-| `npm test` | 单元测试，205 个用例（含小程序共用逻辑同步检查） |
-| `npm run test:e2e` | 端到端验收，77 项断言（需先启动 dev） |
-| `npm run mini:sync` | 把 `mini-programs/shared/` 同步进两个小程序工程 |
+| 命令                  | 用途                                               |
+| ------------------- | ------------------------------------------------ |
+| `npm run dev`       | 启动开发服务器                                          |
+| `npm run build`     | 生产构建                                             |
+| `npm run lint`      | 代码检查                                             |
+| `npm run mcp`       | 启动 MCP stdio 服务器（供 Claude Desktop / Cursor 接入）   |
+| `npm run kb:export` | 导出知识库文档到 `kb-export/`，可直接上传到百宝箱                  |
+| `npm run kb:eval`   | 知识库检索评估（BM25 + 向量），生成 `kb-export/eval-report.md` |
+| `npm test`          | 单元测试，用例数见输出（含小程序共用逻辑同步检查）                      |
+| `npm run test:e2e`  | 端到端验收，断言数见输出（需先启动 dev）                           |
+| `npm run mini:sync` | 把 `mini-programs/shared/` 同步进两个小程序工程             |
 
 ## 自检端点
 
 浏览器直接打开即可。
 
-| 地址 | 作用 |
-| --- | --- |
-| `/api/health` | 数据库建表、外键约束、事务、中文编码 |
-| `/api/health/llm` | 脱敏往返、JSON 容错解析、结构化校验、降级兜底、审计留痕 |
-| `/api/health/companion` | 情绪与决策分类器，30 个用例 |
-| `/api/mcp` | MCP 工具清单自描述（6 个工具及其 JSON Schema） |
+| 地址                      | 作用                               |
+| ----------------------- | -------------------------------- |
+| `/api/health`           | 数据库建表、外键约束、事务、中文编码               |
+| `/api/health/llm`       | 脱敏往返、JSON 容错解析、结构化校验、降级兜底、审计留痕   |
+| `/api/health/companion` | 情绪与决策分类器，30 个用例                  |
+| `/api/mcp`              | MCP 工具清单自描述（6 个工具及其 JSON Schema） |
 
 演示排练完想恢复初始状态：
 
@@ -96,10 +96,13 @@ MCP_SHARED_SECRET=至少 16 位的随机值
 功能一致；平台不可用时自动降级。
 
 ```
-TBOX_ENDPOINT=平台智能体调用地址
-TBOX_API_KEY=平台密钥
+TBOX_AGENT_ENDPOINT=平台智能体调用地址
+TBOX_AGENT_KEY=平台密钥
 TBOX_AGENT_ID=智能体 ID
 ```
+
+（旧名 `TBOX_ENDPOINT` / `TBOX_API_KEY` 仍兼容，避免已按旧名配好的环境失效；
+新环境请按 `.env.example` 用 `TBOX_AGENT_*`。）
 
 **知识库**：`npm run kb:export` 生成 29 篇文档（15 岗位 + 8 能力维度 +
 5 方法论 + 1 资源），上传步骤见 `kb-export/README.md`。
@@ -137,15 +140,15 @@ TBOX_AGENT_ID=智能体 ID
 
 ## 技术栈
 
-| 层 | 选型 | 说明 |
-| --- | --- | --- |
-| 框架 | Next.js 16 | 前后端同仓，一个命令启动 |
-| 语言 | TypeScript | 严格模式 |
-| 样式 | Tailwind CSS v4 | 深色主题，自写少量组件 |
-| 图表 | ECharts 6 | 雷达图、趋势图 |
-| 数据库 | `node:sqlite`（Node 内置） | 零原生编译依赖，见下方说明 |
-| 大模型 | DeepSeek / 通义千问 / 百灵 | OpenAI 兼容协议 + Mock 兜底 |
-| 认证 | Node 内置 `crypto` | scrypt 哈希 + HMAC 签名 Cookie |
+| 层   | 选型                     | 说明                         |
+| --- | ---------------------- | -------------------------- |
+| 框架  | Next.js 16             | 前后端同仓，一个命令启动               |
+| 语言  | TypeScript             | 严格模式                       |
+| 样式  | Tailwind CSS v4        | 深色主题，自写少量组件                |
+| 图表  | ECharts 6              | 雷达图、趋势图                    |
+| 数据库 | `node:sqlite`（Node 内置） | 零原生编译依赖，见下方说明              |
+| 大模型 | DeepSeek / 通义千问 / 百灵   | OpenAI 兼容协议 + Mock 兜底      |
+| 认证  | Node 内置 `crypto`       | scrypt 哈希 + HMAC 签名 Cookie |
 
 ### 为什么不用 ORM
 
@@ -173,7 +176,7 @@ src/
     ui/             基础组件
   lib/
     auth/           口令哈希与会话
-    db/             建表、迁移、类型化查询（26 张表）
+    db/             建表、迁移、类型化查询（29 张表）
     domain/         业务逻辑：画像、趋势、路径、任务、场景、陪伴、复盘
     ethics/         偏见自检、数据导出与删除
     integrations/   第三方课程与岗位对接（本地样本 / 远程接口同构）
@@ -184,8 +187,17 @@ src/
     seed/           知识图谱与演示人设种子数据
 scripts/            MCP 服务器、知识库导出与评估、端到端验收
 mini-programs/      支付宝与微信小程序外壳
-docs/               MCP 对接说明
+docs/               架构、API、部署、隐私合规、测试说明、MCP 对接
 ```
+
+文档入口：
+[架构](docs/architecture.md) ·
+[API](docs/api.md) ·
+[部署](docs/deployment.md) ·
+[隐私与合规](docs/privacy-compliance.md) ·
+[测试](docs/testing.md) ·
+[MCP 对接](docs/mcp-integration.md) ·
+[贡献指南](CONTRIBUTING.md)
 
 ## 数据来源声明
 

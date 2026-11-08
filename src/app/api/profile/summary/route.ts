@@ -5,6 +5,7 @@ import { requireUser, UnauthorizedError } from "@/lib/auth/session";
 import { profileSummary } from "@/lib/domain/profile";
 import { all, one, parseJson } from "@/lib/db/query";
 import { DIMENSIONS } from "@/lib/domain/dimensions";
+import { logError } from "@/lib/log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -78,10 +79,22 @@ export async function GET() {
     });
   } catch (err) {
     if (err instanceof UnauthorizedError) {
-      return NextResponse.json({ error: "未登录" }, { status: 401 });
+      return NextResponse.json(
+        { ok: false, code: "UNAUTHORIZED", error: "未登录" },
+        { status: 401 }
+      );
     }
+    // 统一错误信封：{ ok, code, error }。成功负载保持原结构不动，
+    // 前端与小程序的取值路径不受影响
+    // 本路由自带 try/catch 绕过 handler 兜底，这里补一条服务端日志，
+    // 否则线上 500 只返回「服务异常」而无从排查
+    logError("api.profile.summary", err, { status: 500 });
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "服务异常" },
+      {
+        ok: false,
+        code: "INTERNAL",
+        error: err instanceof Error ? err.message : "服务异常",
+      },
       { status: 500 }
     );
   }

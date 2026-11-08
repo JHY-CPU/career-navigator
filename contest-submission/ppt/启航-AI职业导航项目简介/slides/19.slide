@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>19 ｜ 进度与下一步</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>做完的、在做的、要等的</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>工程进度：20 次提交，阶段 0–7 全部落地</Text>
+
+        <Box style={{ width: 1160, flexDirection: 'row', gap: 4, marginTop: 10 }}>
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+            <Box style={{ width: 139, height: 16, background: '#2dd4bf', borderRadius: 3 }} />
+        </Box>
+
+        <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>阶段 0–7：感知 / 认知 / 决策 / 执行 / 反馈 / 伦理 / 平台 / 多端</Text>
+
+        <Box style={{ width: 1160, height: 200, flexDirection: 'row', gap: 32, marginTop: 20 }}>
+
+            <Box style={{ width: 480, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#2dd4bf' }} />
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>已完成</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.8, marginTop: 8 }}>六大闭环 · 4 个训练场景 · 伦理自检机制<br />MCP 6 个工具 · 226 个测试用例 · CI 四段</Text>
+            </Box>
+
+            <Box style={{ width: 330, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#ef8b6a' }} />
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>进行中</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.8, marginTop: 8 }}>百宝箱企业版配置与截图<br />小程序身份桥接<br />真实数据源接入</Text>
+            </Box>
+
+            <Box style={{ width: 286, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#6b7a90' }} />
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>待执行</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.8, marginTop: 8 }}>用户测试<br />访谈与任务脚本已就绪，<br />等真实用户跑完再定稿</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+
+        <Box style={{ width: 1160, flexDirection: 'column', marginTop: 14 }}>
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>下一步 30 天：平台配置 → 真机截图 → 10–16 名用户测试 → 迭代定稿。</Text>
+            <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>分工：产品 / 架构 / 前端 / 后端 / AI 集成 / 测试。缺口我们不藏，答辩时可以逐条问被卡在哪里。</Text>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>19 / 19</Text>
+    </Box>
+
+</Slide>

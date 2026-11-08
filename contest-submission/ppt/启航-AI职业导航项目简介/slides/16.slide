@@ -1,0 +1,77 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>16 ｜ 多端发布</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>三端同源：高频页原生，复杂页 webview</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 380, flexDirection: 'row', gap: 40 }}>
+
+            <Box style={{ width: 470, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>三端，同一套后端与同一份领域逻辑</Text>
+
+                <Box style={{ width: 470, height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>Web 主站</Text>
+                    <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>14 个页面，完整功能</Text>
+                </Box>
+                <Box style={{ width: 470, height: 1, background: '#22304a' }} />
+                <Box style={{ width: 470, height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>支付宝小程序</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>原生三页 + webview</Text>
+                </Box>
+                <Box style={{ width: 470, height: 1, background: '#22304a' }} />
+                <Box style={{ width: 470, height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>微信小程序</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>原生三页 + webview</Text>
+                </Box>
+                <Box style={{ width: 470, height: 1, background: '#22304a' }} />
+
+                <Box style={{ width: 470, height: 80, border: '1px dashed #2a3b5c', borderRadius: 8, padding: 12, justifyContent: 'center', marginTop: 10 }}>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.6 }}>待补：支付宝小程序开发者工具（首页 + 雷达图）</Text>
+                </Box>
+                <Box style={{ width: 470, height: 80, border: '1px dashed #2a3b5c', borderRadius: 8, padding: 12, justifyContent: 'center', marginTop: 10 }}>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.6 }}>待补：微信小程序开发者工具（今日任务 + 打卡）</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 650, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>判据是「频率 × 交互复杂度」，不是「哪个更好写」</Text>
+
+                <Box style={{ width: 650, height: 170, flexDirection: 'row', gap: 16, marginTop: 10 }}>
+                    <Box style={{ width: 300, height: 170, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>原生三页</Text>
+                        <Text style={{ fontSize: 14, color: '#c3cfdd', lineHeight: 1.7, marginTop: 6 }}>首页<br />能力雷达（canvas 手绘八维）<br />今日任务与打卡</Text>
+                        <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 4 }}>高频、交互简单，值得用原生换手感</Text>
+                    </Box>
+                    <Box style={{ width: 334, height: 170, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>复杂页走 webview</Text>
+                        <Text style={{ fontSize: 14, color: '#c3cfdd', lineHeight: 1.7, marginTop: 6 }}>路径 / 场景 / AI 伙伴<br />趋势 / 成长 / 伦理</Text>
+                        <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 4 }}>低频、图表与长文本多，复用 Web 实现</Text>
+                    </Box>
+                </Box>
+
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 16 }}>不做三套实现：mini-programs/shared/ 是唯一真源。</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>sync-shared --check 放在单元测试第一步，两端代码一旦漂移，构建当场失败而不是上线后才发现。</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 76, flexDirection: 'row', background: '#101828', borderRadius: 8, marginTop: 24 }}>
+            <Box style={{ width: 3, height: 76, background: '#2dd4bf', borderRadius: 2 }} />
+            <Box style={{ width: 1130, flexDirection: 'column', justifyContent: 'center', paddingLeft: 16, paddingRight: 16 }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.6 }}>原生页身份桥接（openid）尚未完成，当前为开发者工具内演示；生产环境身份桥接待平台接入后启用。</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 2 }}>我们宁愿把缺口写在页面上，也不想被当成夸大。</Text>
+            </Box>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>16 / 19</Text>
+    </Box>
+
+</Slide>

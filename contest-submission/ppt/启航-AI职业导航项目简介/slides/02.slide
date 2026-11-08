@@ -1,0 +1,81 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>02 ｜ 问题</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>三个真实的人，三个断掉的卡点</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 110, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+            <Text style={{ width: 50, fontSize: 14, color: '#2dd4bf' }}>01</Text>
+            <Box style={{ width: 220, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>林小雨</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>大三 · 求职准备期</Text>
+            </Box>
+            <Text style={{ width: 580, fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>做了 4 份职业测评，每份都说「适合沟通型岗位」，但没人告诉她这周学什么。</Text>
+            <Text style={{ width: 238, fontSize: 14, color: '#6b7a90', lineHeight: 1.5 }}>缺的不是结论，是这周的动作</Text>
+        </Box>
+        <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+        <Box style={{ width: 1160, height: 110, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+            <Text style={{ width: 50, fontSize: 14, color: '#2dd4bf' }}>02</Text>
+            <Box style={{ width: 220, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>陈知行</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>应届 · 秋招中</Text>
+            </Box>
+            <Text style={{ width: 580, fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>简历投了 87 份，不知道自己差在哪一条硬指标上，也不知道该补哪一条。</Text>
+            <Text style={{ width: 238, fontSize: 14, color: '#6b7a90', lineHeight: 1.5 }}>差距是有的，但没有定位</Text>
+        </Box>
+        <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+        <Box style={{ width: 1160, height: 110, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+            <Text style={{ width: 50, fontSize: 14, color: '#2dd4bf' }}>03</Text>
+            <Box style={{ width: 220, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>苏澜</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>运营转产品</Text>
+            </Box>
+            <Text style={{ width: 580, fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>报了两门课，学完仍不敢投简历，因为「不知道算不算学会了」。</Text>
+            <Text style={{ width: 238, fontSize: 14, color: '#6b7a90', lineHeight: 1.5 }}>没有判定标准，就没有底气</Text>
+        </Box>
+        <Box style={{ width: 1160, height: 1, background: '#22304a' }} />
+
+        <Box style={{ width: 1160, height: 124, flexDirection: 'row', alignItems: 'center', gap: 32, marginTop: 24 }}>
+            <Box style={{ width: 728, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Box style={{ paddingTop: 6, paddingBottom: 6, paddingLeft: 14, paddingRight: 14, border: '1px solid #22304a', borderRadius: 6 }}>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0' }}>建议</Text>
+                    </Box>
+                    <svg width={480} height={16} viewBox='0 0 480 16'>
+                        <g stroke='#2dd4bf' strokeWidth='1' strokeDasharray='6 6' opacity='0.55'>
+                            <line x1='0' y1='8' x2='196' y2='8' />
+                            <line x1='268' y1='8' x2='480' y2='8' />
+                        </g>
+                        <g stroke='#ef8b6a' strokeWidth='2'>
+                            <line x1='204' y1='2' x2='204' y2='14' />
+                            <line x1='260' y1='2' x2='260' y2='14' />
+                        </g>
+                    </svg>
+                    <Box style={{ paddingTop: 6, paddingBottom: 6, paddingLeft: 14, paddingRight: 14, border: '1px solid #22304a', borderRadius: 6 }}>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0' }}>执行</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 18 }}>职业规划真正失败的地方，是知道该往哪走、却不知道这周做什么 —— 建议与执行之间断了。</Text>
+            </Box>
+
+            <Box style={{ width: 400, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>画像静态</Text>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>路径空泛</Text>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>进展不可验证</Text>
+            </Box>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>02 / 19</Text>
+    </Box>
+
+</Slide>

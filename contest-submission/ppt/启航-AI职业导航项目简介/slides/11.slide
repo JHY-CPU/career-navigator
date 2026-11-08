@@ -1,0 +1,70 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>11 ｜ 价值观</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>我们刻意让 AI 在该闭嘴的时候闭嘴</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 120, flexDirection: 'row', gap: 20 }}>
+            <Box style={{ width: 4, height: 116, background: '#2dd4bf', borderRadius: 2 }} />
+            <Box style={{ flexDirection: 'column' }}>
+                <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.25 }}>这是刻意让产品「不那么好用」——</Text>
+                <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#2dd4bf', lineHeight: 1.25 }}>一个让人越来越离不开它的职业工具，对成长是有害的。</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ width: 1160, height: 140, flexDirection: 'row', gap: 32, marginTop: 24 }}>
+
+            <Box style={{ width: 560, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>同一个问题「我该不该跳槽」，两种回应</Text>
+                <Box style={{ width: 520, background: '#121a2b', borderRadius: 8, padding: 8, marginTop: 8 }}>
+                    <Text style={{ fontSize: 18, color: '#8d9bb0', lineHeight: 1.5 }}>建议你跳槽，你的能力已经匹配更高一档的岗位。</Text>
+                </Box>
+                <Box style={{ width: 540, background: '#0f2b2a', borderRadius: 8, padding: 8, marginTop: 8, border: '1px solid #1e4a47' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>你真正在意的是收入、成长，还是确定性？最坏能接受吗？</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 568, height: 140, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>src/lib/ai/companion.ts:295-296</Text>
+                <Text style={{ fontSize: 14, color: '#c3cfdd', lineHeight: 1.6, fontFamily: 'Consolas', marginTop: 6 }}>  /我该不该(跳槽|转行|辞职)/,  /帮我(决定|选)哪个/,</Text>
+                <Text style={{ fontSize: 14, color: '#c3cfdd', lineHeight: 1.6, fontFamily: 'Consolas' }}>  /还是.{'{'}1,6{'}'}更好/,  /我到底该学什么/,   // 共 8 组</Text>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.6, fontFamily: 'Consolas' }}>// 命中时 AI 先反问，不直接给答案。</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 98, flexDirection: 'row', gap: 32, marginTop: 24 }}>
+
+            <Box style={{ width: 400, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>单日超 30 轮主动提醒</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>提醒你去做一件小事验证，不封禁账号 —— 是提醒，不是管制。</Text>
+            </Box>
+
+            <Box style={{ width: 370, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>记忆可查、可改、可删</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>偏好 / 事实 / 目标 / 情绪模式，记忆属于用户，不属于系统。</Text>
+            </Box>
+
+            <Box style={{ width: 326, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>数据来源主动免责</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>伦理页固定声明：岗位与薪资为自建模拟数据。</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 50, background: '#0f2b2a', borderRadius: 8, border: '1px solid #1e4a47', padding: 10, justifyContent: 'center', marginTop: 24 }}>
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>我们把「不该替你做决定」写成了代码里的 if，而不是用户协议里的一句话。</Text>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>11 / 19</Text>
+    </Box>
+
+</Slide>

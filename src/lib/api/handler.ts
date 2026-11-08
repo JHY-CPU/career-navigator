@@ -13,6 +13,7 @@ import {
   type CurrentUser,
 } from "@/lib/auth/session";
 import { ConsentRequiredError } from "@/lib/privacy/consent";
+import { logError } from "@/lib/log";
 
 export function errorResponse(err: unknown): NextResponse {
   if (err instanceof UnauthorizedError) {
@@ -49,10 +50,15 @@ export function errorResponse(err: unknown): NextResponse {
 
   const message = err instanceof Error ? err.message : "服务异常";
   // 开发期把真实错误带出去便于排查；生产环境不泄露内部细节
+  const isProd = process.env.NODE_ENV === "production";
+  // 生产环境对外只说「服务异常」，真实原因必须留在服务端日志里，
+  // 否则线上 500 无从排查。日志只加在兜底分支：
+  // 401 / 403 / 400 是预期内的业务分支，打日志只会淹没真实故障。
+  logError("api.handler", err, { status: 500, production: isProd });
   return NextResponse.json(
     {
       ok: false,
-      error: process.env.NODE_ENV === "production" ? "服务异常" : message,
+      error: isProd ? "服务异常" : message,
       code: "INTERNAL",
     },
     { status: 500 }

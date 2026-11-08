@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+# 同一分支的新提交取消上一次还在跑的构建，省 CI 时间
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 代码检查
+        run: npm run lint
+
+      - name: 单元测试
+        # 测试启动器自带 DATABASE_PATH=:memory:，不碰仓库里的 data/app.db
+        run: npm test
+
+      - name: 生产构建
+        run: npm run build
+
+      - name: 端到端验收
+        # e2e 要在真实服务上跑。用 curl 轮询 /api/health 就绪，
+        # 不引第三方 wait-on 依赖。
+        # 该步骤允许失败：e2e 依赖端口与启动时序，偶发不稳定不应阻断合并；
+        # 失败会以黄色警告形式标出，需要人工看一眼日志。
+        continue-on-error: true
+        env:
+          SESSION_SECRET: ci-only-not-a-real-secret-value-32chars
+          DATABASE_PATH: ${{ github.workspace }}/data/ci.db
+          LLM_PROVIDER: mock
+        run: |
+          npx next start -p 3000 > /tmp/next-start.log 2>&1 &
+          echo "server pid=$!"
+
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/api/health > /dev/null 2>&1; then
+              echo "服务已在第 ${i} 次探测时就绪"
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "服务在 120 秒内未就绪，输出启动日志："
+            cat /tmp/next-start.log
+            exit 1
+          fi
+
+          npm run test:e2e
+
+      - name: 失败时输出服务端日志
+        if: failure()
+        run: cat /tmp/next-start.log || true

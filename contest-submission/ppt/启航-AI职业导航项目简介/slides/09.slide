@@ -1,0 +1,85 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>09 ｜ 执行</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>一周的计划要能做完</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'row', gap: 32, marginTop: 24 }}>
+
+        <Box style={{ width: 500, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>本周预算：上限 = 用户自填的每周可投入时间</Text>
+
+            <Box style={{ width: 500, flexDirection: 'column', gap: 14, marginTop: 14 }}>
+                <Box style={{ width: 500, height: 20, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ width: 70, fontSize: 14, color: '#8d9bb0' }}>可投入</Text>
+                    <Box style={{ width: 348, height: 14, background: '#1a2438', borderRadius: 7 }}>
+                        <Box style={{ width: 348, height: 14, background: '#2a3b5c', borderRadius: 7 }} />
+                    </Box>
+                    <Text style={{ width: 50, fontSize: 14, color: '#8d9bb0' }}>10.0h</Text>
+                </Box>
+                <Box style={{ width: 500, height: 20, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ width: 70, fontSize: 14, color: '#8d9bb0' }}>已排入</Text>
+                    <Box style={{ width: 348, height: 14, background: '#1a2438', borderRadius: 7 }}>
+                        <Box style={{ width: 331, height: 14, background: '#2dd4bf', opacity: 0.45, borderRadius: 7 }} />
+                    </Box>
+                    <Text style={{ width: 50, fontSize: 14, color: '#c3cfdd' }}>9.5h</Text>
+                </Box>
+                <Box style={{ width: 500, height: 20, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ width: 70, fontSize: 14, color: '#8d9bb0' }}>已完成</Text>
+                    <Box style={{ width: 348, height: 14, background: '#1a2438', borderRadius: 7 }}>
+                        <Box style={{ width: 261, height: 14, background: '#2dd4bf', borderRadius: 7 }} />
+                    </Box>
+                    <Text style={{ width: 50, fontSize: 14, color: '#2dd4bf' }}>7.5h</Text>
+                </Box>
+            </Box>
+
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 18 }}>排入的 9.5 小时没越过 10 小时的上限 —— 目标是排得完，不是排得满。</Text>
+
+            <Box style={{ width: 500, height: 1, background: '#22304a', marginTop: 20 }} />
+
+            <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5, marginTop: 20 }}>打卡记三样：时长、情绪、备注。</Text>
+            <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>情绪那一栏不是装饰：它决定下一周要不要先接情绪、再谈方法；资源外呼只传技能关键词与城市，不传身份信息。</Text>
+
+        </Box>
+
+        <Box style={{ width: 628, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>难度自适应（按上周完成率，三档独立判断）</Text>
+
+            <Box style={{ width: 628, flexDirection: 'column', marginTop: 12 }}>
+                <Box style={{ width: 628, height: 54, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 150, fontSize: 18, color: '#e8edf5' }}>完成率 &lt; 50%</Text>
+                    <Text style={{ fontSize: 18, color: '#2dd4bf' }}>下周降载</Text>
+                </Box>
+                <Box style={{ width: 628, height: 1, background: '#22304a' }} />
+                <Box style={{ width: 628, height: 54, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 150, fontSize: 18, color: '#e8edf5' }}>完成率 &gt; 90%</Text>
+                    <Text style={{ fontSize: 18, color: '#2dd4bf' }}>加码</Text>
+                </Box>
+                <Box style={{ width: 628, height: 1, background: '#22304a' }} />
+                <Box style={{ width: 628, height: 54, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ width: 150, fontSize: 18, color: '#e8edf5' }}>样本 &lt; 3 条</Text>
+                    <Text style={{ fontSize: 18, color: '#8d9bb0' }}>不调整</Text>
+                </Box>
+                <Box style={{ width: 628, height: 1, background: '#22304a' }} />
+            </Box>
+
+            <Box style={{ width: 628, height: 218, background: '#121a2b', borderRadius: 8, padding: 18, flexDirection: 'column', marginTop: 22 }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>一次真实修复</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>曾在两处各写一套阈值，结果「复盘说降载 30%，排出来却没降」。</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 10 }}>现在收敛到一个常量：</Text>
+                <Text style={{ fontSize: 14, color: '#a78bfa', lineHeight: 1.6, fontFamily: 'Consolas' }}>ADAPT_THRESHOLDS = {'{'} lower: 0.5, upper: 0.9, minSamples: 3 {'}'}</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 10 }}>同一个数字只有一处定义 —— 用户只要发现一次自相矛盾，整份报告他都不会再信。</Text>
+            </Box>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>09 / 19</Text>
+    </Box>
+
+</Slide>

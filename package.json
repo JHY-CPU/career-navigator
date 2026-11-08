@@ -2,6 +2,9 @@
   "name": "career-navigator",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,7 +15,8 @@
     "mcp": "tsx scripts/mcp-stdio.ts",
     "kb:export": "tsx scripts/kb-export.ts",
     "kb:eval": "tsx scripts/kb-eval.ts",
-    "mini:sync": "node mini-programs/sync-shared.js"
+    "mini:sync": "node mini-programs/sync-shared.js",
+    "kb:holdout": "tsx scripts/kb-eval-holdout.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",

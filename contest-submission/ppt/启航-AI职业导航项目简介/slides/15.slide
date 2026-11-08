@@ -1,0 +1,80 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>15 ｜ 平台适配</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>平台当大脑，本系统当身体</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, flexDirection: 'column' }}>
+
+            <Box style={{ width: 1096, flexDirection: 'row' }}>
+                <Box style={{ width: 200, height: 120, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>用户</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>Web 主站 / 支付宝与微信小程序</Text>
+                </Box>
+                <Text style={{ width: 24, fontSize: 18, color: '#2dd4bf', textAlign: 'center', lineHeight: 1.5, paddingTop: 44 }}>→</Text>
+                <Box style={{ width: 200, height: 120, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column', border: '1px solid #2a3b5c' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>百宝箱智能体</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>模型 + 知识库 29 篇</Text>
+                </Box>
+                <Text style={{ width: 24, fontSize: 18, color: '#2dd4bf', textAlign: 'center', lineHeight: 1.5, paddingTop: 44 }}>→</Text>
+                <Box style={{ width: 200, height: 120, background: '#0f2b2a', borderRadius: 8, padding: 12, flexDirection: 'column', border: '1px solid #1e4a47' }}>
+                    <Text style={{ fontSize: 18, color: '#2dd4bf', lineHeight: 1.5 }}>MCP 通道</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>6 个工具，HTTP 与 stdio 共用一套定义</Text>
+                </Box>
+                <Text style={{ width: 24, fontSize: 18, color: '#2dd4bf', textAlign: 'center', lineHeight: 1.5, paddingTop: 44 }}>→</Text>
+                <Box style={{ width: 200, height: 120, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>本系统</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>29 张表，数字全在本地算</Text>
+                </Box>
+                <Text style={{ width: 24, fontSize: 18, color: '#2dd4bf', textAlign: 'center', lineHeight: 1.5, paddingTop: 44 }}>→</Text>
+                <Box style={{ width: 200, height: 120, background: '#121a2b', borderRadius: 8, padding: 12, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>数据库</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>一个 SQLite 文件</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 1096, height: 40, justifyContent: 'center' }}>
+                <svg width={1096} height={40} viewBox='0 0 1096 40'>
+                    <path d='M 1080 4 L 1080 24 Q 1080 32 1070 32 L 26 32 Q 16 32 16 24 L 16 12' fill='none' stroke='#a78bfa' strokeWidth='1' strokeDasharray='5 5' opacity='0.6' />
+                    <path d='M 16 6 L 11 16 L 21 16 Z' fill='#a78bfa' opacity='0.85' />
+                </svg>
+            </Box>
+
+            <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5 }}>反向：平台智能体把整段对话转给本系统处理（TBOX_AGENT_* 配置好后生效），不可用就自动降级直连 —— 不是把功能在平台上重做一遍。</Text>
+
+        </Box>
+
+        <Box style={{ width: 1160, flexDirection: 'row', gap: 32, marginTop: 24 }}>
+
+            <Box style={{ width: 660, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>MCP 暴露的 6 个职业域工具（5 读 1 写）</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 8 }}>岗位趋势 / 技能缺口 / 课程推荐 / 学习路径 / 进度查询，加一个「创建任务」。</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 12 }}>鉴权：共享密钥先 SHA-256 再 timingSafeEqual 比对，生产环境未配置直接拒服，不带默认值。</Text>
+                <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 8 }}>知识库 29 篇：自测 25 题 Top3 25/25（与语料同源，只证覆盖完整）；留出 12 题 Top3 6/12（无锚点冷启动）。</Text>
+            </Box>
+
+            <Box style={{ width: 468, flexDirection: 'column', gap: 12 }}>
+                <Box style={{ width: 468, height: 128, border: '1px dashed #2a3b5c', borderRadius: 8, padding: 14, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.6 }}>待补：百宝箱企业版智能体配置页（模型选择 + 知识库挂载 + MCP 工具配置）</Text>
+                    <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.6, marginTop: 6 }}>阻塞原因：企业版账号尚未到位</Text>
+                </Box>
+                <Box style={{ width: 468, height: 128, border: '1px dashed #2a3b5c', borderRadius: 8, padding: 14, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.6 }}>待补：平台侧一次成功工具调用的日志</Text>
+                    <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.6, marginTop: 6 }}>代码与协议已就绪，缺的是这张运行截图</Text>
+                </Box>
+            </Box>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>15 / 19</Text>
+    </Box>
+
+</Slide>

@@ -47,15 +47,17 @@ class LocalCourseProvider implements CourseProvider {
       is_simulated: number;
       fit: number;
     }>(
-      `SELECT DISTINCT c.id, c.title, c.provider, c.kind, c.url, c.hours,
-              c.level, c.is_free, c.rating, c.is_simulated, sc.fit
+      `SELECT c.id, c.title, c.provider, c.kind, c.url, c.hours,
+              c.level, c.is_free, c.rating, c.is_simulated,
+              MAX(sc.fit) AS fit
        FROM courses c
        LEFT JOIN skill_courses sc ON sc.course_id = c.id
        LEFT JOIN skills s ON s.id = sc.skill_id
        WHERE (${likes.join(" OR ")})
          ${query.freeOnly ? "AND c.is_free = 1" : ""}
          ${query.lang ? "AND c.lang = ?" : ""}
-       ORDER BY sc.fit DESC, c.rating DESC
+       GROUP BY c.id
+       ORDER BY fit DESC, c.rating DESC
        LIMIT ?`,
       ...params,
       ...(query.lang ? [query.lang] : []),

@@ -28,8 +28,11 @@ export async function GET() {
   const user = await currentUser();
 
   if (!user) {
+    // needLogin 保留给现有小程序页面读（它们靠这个字段跳登录页），
+    // 同时补上统一的 ok:false + code，让 Web 与小程序共用同一套错误判断
     return NextResponse.json({
       ok: false,
+      code: "UNAUTHORIZED",
       error: "还没有登录。请先在 Web 端登录，或点下方任一入口进入后登录",
       needLogin: true,
     });

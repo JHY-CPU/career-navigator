@@ -1,0 +1,83 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>07 ｜ 决策</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>3–5 年路径怎么生成，又怎么改</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 210, flexDirection: 'row', gap: 24 }}>
+
+            <Box style={{ width: 540, height: 210, background: '#121a2b', borderRadius: 8, padding: 20, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>第一段 · 本地图谱：算数</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 }}>
+                    <Box style={{ paddingTop: 6, paddingBottom: 6, paddingLeft: 10, paddingRight: 10, border: '1px solid #22304a', borderRadius: 4 }}>
+                        <Text style={{ fontSize: 14, color: '#c3cfdd' }}>岗位</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#6b7a90' }}>→</Text>
+                    <Box style={{ paddingTop: 6, paddingBottom: 6, paddingLeft: 10, paddingRight: 10, border: '1px solid #22304a', borderRadius: 4 }}>
+                        <Text style={{ fontSize: 14, color: '#c3cfdd' }}>技能</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#6b7a90' }}>→</Text>
+                    <Box style={{ paddingTop: 6, paddingBottom: 6, paddingLeft: 10, paddingRight: 10, border: '1px solid #22304a', borderRadius: 4 }}>
+                        <Text style={{ fontSize: 14, color: '#c3cfdd' }}>前置关系</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#6b7a90' }}>→</Text>
+                    <Box style={{ paddingTop: 6, paddingBottom: 6, paddingLeft: 10, paddingRight: 10, border: '1px solid #22304a', borderRadius: 4 }}>
+                        <Text style={{ fontSize: 14, color: '#c3cfdd' }}>转岗路线</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 14 }}>算出 2–3 条可达路线，以及每段的月数、缺口工时与单元数。</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>这一段的输出是数字，全部可追溯到图谱里的某一行。</Text>
+            </Box>
+
+            <Box style={{ width: 40, height: 210, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                <Box style={{ width: 1, height: 60, background: '#22304a' }} />
+                <Text style={{ fontSize: 18, color: '#2dd4bf', lineHeight: 1.5, marginTop: 8 }}>职责</Text>
+                <Text style={{ fontSize: 18, color: '#2dd4bf', lineHeight: 1.5 }}>不混</Text>
+                <Box style={{ width: 1, height: 60, background: '#22304a', marginTop: 8 }} />
+            </Box>
+
+            <Box style={{ width: 532, height: 210, background: '#121a2b', borderRadius: 8, padding: 20, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#a78bfa', lineHeight: 1.5 }}>第二段 · 模型：写字</Text>
+                <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 14 }}>只输出 narrative 与 rationale 两段文字，不产出任何用于展示的数字。</Text>
+                <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>模型写得再漂亮，也改不动上面那组数字 —— 所以我们试过让模型排阶段、排出人做不完的计划之后，把结构权交回了图谱。</Text>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, flexDirection: 'column', marginTop: 24 }}>
+
+            <Box style={{ width: 1160, height: 20, flexDirection: 'row' }}>
+                <Box style={{ width: 290, height: 20, background: '#2dd4bf', borderRadius: 4, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 14, color: '#0b1220' }}>阶段 1 / 4 · 5 个月 · 3 个学习单元</Text>
+                </Box>
+                <Box style={{ width: 4, height: 20 }} />
+                <Box style={{ width: 288, height: 20, background: '#1a2438', borderRadius: 4 }} />
+                <Box style={{ width: 4, height: 20 }} />
+                <Box style={{ width: 286, height: 20, background: '#1a2438', borderRadius: 4 }} />
+                <Box style={{ width: 4, height: 20 }} />
+                <Box style={{ width: 284, height: 20, background: '#1a2438', borderRadius: 4 }} />
+            </Box>
+
+            <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 12 }}>阶段 2–4 由同一套规则生成，每段的月数都随「缺口工时 ÷ 每周可投入时间」变化，不是写死的模板。</Text>
+
+            <Box style={{ width: 1160, flexDirection: 'column', gap: 12, marginTop: 20 }}>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>阶段时长 = 技能差距工时 ÷ 每周可投入时间；跳过某个学习单元，后面的阶段会自动重算。</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>局部重规划：保留已完成的阶段，只重排后面 —— 换路径不等于从头再来一遍。</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>版本历史不删除任何一版，可随时切回上一版做对比。</Text>
+                <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5 }}>年限强制收敛在 3–5 年：超出这个范围的目标会被要求拆成两段。</Text>
+            </Box>
+
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>07 / 19</Text>
+    </Box>
+
+</Slide>

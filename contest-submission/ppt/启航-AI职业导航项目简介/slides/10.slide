@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>10 ｜ 反馈与陪伴</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>它记得你上次说的</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'row', gap: 32, marginTop: 24 }}>
+
+        <Box style={{ width: 400, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>AI 伙伴的三种人格，可切换</Text>
+
+            <Box style={{ width: 400, flexDirection: 'column', marginTop: 14 }}>
+                <Box style={{ width: 400, height: 88, flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>教练</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>推着走：给期限、给下一步动作</Text>
+                </Box>
+                <Box style={{ width: 400, height: 1, background: '#22304a' }} />
+                <Box style={{ width: 400, height: 88, flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>朋友</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>先接情绪：不急着讲道理</Text>
+                </Box>
+                <Box style={{ width: 400, height: 1, background: '#22304a' }} />
+                <Box style={{ width: 400, height: 88, flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3 }}>导师</Text>
+                    <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 6 }}>多问少答：把决定权留在你手上</Text>
+                </Box>
+                <Box style={{ width: 400, height: 1, background: '#22304a' }} />
+            </Box>
+
+            <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 18 }}>成长页：雷达今昔叠加 + 周复盘 + 里程碑时间线。</Text>
+        </Box>
+
+        <Box style={{ width: 728, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5 }}>长期记忆四类，全部可查、可改、可删</Text>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.3, marginTop: 10 }}>偏好 · 事实 · 目标 · 情绪模式</Text>
+            <Text style={{ fontSize: 18, color: '#c3cfdd', lineHeight: 1.5, marginTop: 10 }}>每条记忆都能查到出处，也能改和删 —— 记错一件事，后面所有建议都会跟着偏。</Text>
+
+            <Box style={{ width: 728, height: 96, flexDirection: 'row', background: '#121a2b', borderRadius: 8, marginTop: 16 }}>
+                <Box style={{ width: 3, height: 96, background: '#a78bfa', borderRadius: 2 }} />
+                <Box style={{ width: 725, flexDirection: 'column', justifyContent: 'center', paddingLeft: 18, paddingRight: 18 }}>
+                    <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>「怕面试被问项目细节」</Text>
+                    <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 6 }}>类型：情绪模式　来源：对话 #12　操作：可编辑 / 可删除</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 728, height: 1, background: '#22304a', marginTop: 20 }} />
+
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 20 }}>防过度依赖：职业选择类问题先反问澄清条件，不替用户决定。</Text>
+            <Text style={{ fontSize: 14, color: '#6b7a90', lineHeight: 1.5, marginTop: 8 }}>察觉挫败时先支持、再谈方法 —— 人在情绪里是听不进方法论的，这一点写在对话策略里而不是提示词里。</Text>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>10 / 19</Text>
+    </Box>
+
+</Slide>

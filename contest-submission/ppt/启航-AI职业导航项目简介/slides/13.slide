@@ -1,0 +1,96 @@
+<Slide style={{ width: 1280, height: 720, paddingTop: 60, paddingLeft: 60, paddingRight: 60, paddingBottom: 20, background: '#0b1220', fontFamily: 'Microsoft YaHei', flexDirection: 'column' }}>
+
+    <Box style={{ width: 1160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#2dd4bf', letterSpacing: 2 }}>13 ｜ 差异化创新 二</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#e8edf5', lineHeight: 1.2, marginTop: 8 }}>数值本地算，模型只写文字</Text>
+        <Box style={{ width: 1160, height: 1, background: '#22304a', marginTop: 12 }} />
+    </Box>
+
+    <Box style={{ width: 1160, height: 480, flexDirection: 'column', marginTop: 24 }}>
+
+        <Box style={{ width: 1160, height: 336, flexDirection: 'row', gap: 24 }}>
+
+            <Box style={{ width: 508, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>本地计算：唯一可信的数字来源</Text>
+                <Box style={{ width: 508, flexDirection: 'column', marginTop: 10 }}>
+
+                    <Box style={{ width: 508, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>岗位匹配度</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>岗位 × 技能加权，权重写在图谱里</Text>
+                    </Box>
+                    <Box style={{ width: 508, height: 1, background: '#22304a' }} />
+
+                    <Box style={{ width: 508, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>技能缺口排序</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>按「差距 ÷ 学习成本」排，不是按热度</Text>
+                    </Box>
+                    <Box style={{ width: 508, height: 1, background: '#22304a' }} />
+
+                    <Box style={{ width: 508, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>阶段时长</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>缺口工时 ÷ 每周可投入时间</Text>
+                    </Box>
+                    <Box style={{ width: 508, height: 1, background: '#22304a' }} />
+
+                    <Box style={{ width: 508, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>难度阈值</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>ADAPT_THRESHOLDS 一处定义，全局引用</Text>
+                    </Box>
+                    <Box style={{ width: 508, height: 1, background: '#22304a' }} />
+
+                </Box>
+            </Box>
+
+            <Box style={{ width: 40, height: 336, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                <Box style={{ width: 1, height: 96, background: '#22304a' }} />
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5, marginTop: 10 }}>职责</Text>
+                <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>边界</Text>
+                <Box style={{ width: 1, height: 96, background: '#22304a', marginTop: 10 }} />
+            </Box>
+
+            <Box style={{ width: 564, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 14, color: '#a78bfa', lineHeight: 1.5 }}>模型：只写文字，不碰数字</Text>
+                <Box style={{ width: 564, flexDirection: 'column', marginTop: 10 }}>
+
+                    <Box style={{ width: 564, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>叙事（narrative）</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>把上面的结构讲成人话，不新增数字</Text>
+                    </Box>
+                    <Box style={{ width: 564, height: 1, background: '#22304a', borderTop: 'none' }} />
+
+                    <Box style={{ width: 564, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>理由（rationale）</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>解释取舍，不编造第三条路</Text>
+                    </Box>
+                    <Box style={{ width: 564, height: 1, background: '#22304a' }} />
+
+                    <Box style={{ width: 564, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>场景对手</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>扮演面试官与同事，只说话不出分</Text>
+                    </Box>
+                    <Box style={{ width: 564, height: 1, background: '#22304a' }} />
+
+                    <Box style={{ width: 564, height: 74, flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5 }}>对话</Text>
+                        <Text style={{ fontSize: 14, color: '#8d9bb0', lineHeight: 1.5, marginTop: 4 }}>接情绪、反问、跟进，答案仍由用户给</Text>
+                    </Box>
+                    <Box style={{ width: 564, height: 1, background: '#22304a' }} />
+
+                </Box>
+            </Box>
+
+        </Box>
+
+        <Box style={{ width: 1160, height: 120, background: '#121a2b', borderRadius: 8, padding: 14, flexDirection: 'column', marginTop: 24 }}>
+            <Text style={{ fontSize: 14, color: '#2dd4bf', lineHeight: 1.5 }}>降级时会发生什么</Text>
+            <Text style={{ fontSize: 18, color: '#e8edf5', lineHeight: 1.5, marginTop: 6 }}>无 Key、无网、平台不可用时全部自动降级，且降级文案不引用任何具体数字 —— 编出来的数字会和真实面板并排摆着，两个数不一样，信任就崩了。</Text>
+        </Box>
+
+    </Box>
+
+    <Box style={{ width: 1160, height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>启航 · AI 职业导航与终身学习伙伴　|　赛题 A02</Text>
+        <Text style={{ fontSize: 14, color: '#6b7a90' }}>13 / 19</Text>
+    </Box>
+
+</Slide>
